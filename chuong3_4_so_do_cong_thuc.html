@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mạng công thức Chương 3–4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Be+Vietnam+Pro:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F4EFE4; --paper:#FFFCF6; --ink:#1D1B18; --mute:#6B6355; --line:#E3D9C4;
+  --def:#24486C; --def-bg:#EAEFF4;
+  --law:#A13A2A; --law-bg:#F9E5DD;
+  --cons:#3B6A43; --cons-bg:#E7EFE3;
+  --ext:#8E5B07; --ext-bg:#FBF0D5;
+  --group:#F7F2E7; --edge:#7D7362;
+  --shadow:0 1px 0 rgba(60,45,20,.04),0 10px 28px -18px rgba(60,45,20,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16150F; --paper:#201E18; --ink:#EEE8DA; --mute:#A9A08E; --line:#37332A;
+    --def:#9DBCDD; --def-bg:#1C2631;
+    --law:#EE9C8C; --law-bg:#331F1A;
+    --cons:#97C89D; --cons-bg:#1B291E;
+    --ext:#E9B85A; --ext-bg:#2D2516;
+    --group:#1B1A14; --edge:#9A907D;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -18px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16150F; --paper:#201E18; --ink:#EEE8DA; --mute:#A9A08E; --line:#37332A;
+  --def:#9DBCDD; --def-bg:#1C2631;
+  --law:#EE9C8C; --law-bg:#331F1A;
+  --cons:#97C89D; --cons-bg:#1B291E;
+  --ext:#E9B85A; --ext-bg:#2D2516;
+  --group:#1B1A14; --edge:#9A907D;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -18px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Serif",Georgia,serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 56px}
+h1,h2,h3,nav,.sans{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:26px 0 6px}
+h2{font-size:24px;margin:34px 0 4px}
+h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:20px 0 6px}
+.lede{color:var(--mute);margin:0 0 14px;max-width:760px}
+a{color:var(--def)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;padding:10px 0;font-size:14px}
+nav a{text-decoration:none;padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.legend i{display:inline-block;width:16px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1.5px solid}
+.dg{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px;overflow-x:auto;margin-top:10px}
+.dg .mermaid{white-space:normal;min-height:200px;display:flex;justify-content:center}
+.dg svg{height:auto}
+.hint{font-family:"Be Vietnam Pro",sans-serif;font-size:12.5px;color:var(--mute);margin:6px 2px 0;display:none}
+.chains{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 18px 10px;margin-top:14px}
+.chains ol{margin:6px 0;padding-left:20px}
+.chains li{margin:5px 0}
+.chains b{font-family:"Be Vietnam Pro",sans-serif;font-size:14px}
+@media (max-width:760px){
+  .dg svg{min-width:720px;max-width:none!important}
+  .hint{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Mạng công thức Chương 3 &amp; 4</h1>
+  <p class="lede">Mỗi ô là một công thức, mỗi mũi tên ghi phép biến đổi để đi từ công thức này sang công thức kia. Màu ô cho biết công thức là định nghĩa, định luật thực nghiệm hay hệ quả chứng minh được.</p>
+  <nav><a href="#c3">Chương 3 · Điện trường</a><a href="#c4">Chương 4 · Dòng điện</a></nav>
+
+  <div class="legend">
+    <span><i style="background:var(--def-bg);border-color:var(--def)"></i>Định nghĩa (ta tự đặt ra)</span>
+    <span><i style="background:var(--law-bg);border-color:var(--law)"></i>Định luật / nguyên lí thực nghiệm</span>
+    <span><i style="background:var(--cons-bg);border-color:var(--cons)"></i>Hệ quả (chứng minh được)</span>
+    <span><i style="background:var(--ext-bg);border-color:var(--ext);border-style:dashed"></i>Mượn từ chương khác</span>
+  </div>
+
+  <section id="c3">
+    <h2>Chương 3 · Điện trường</h2>
+    <p class="lede">Gốc của cả chương chỉ có hai viên gạch thực nghiệm: định luật Coulomb và nguyên lí chồng chất. Mọi thứ còn lại là định nghĩa hoặc suy ra.</p>
+    <div class="dg"><div class="mermaid" id="m3"></div><script type="text/plain" id="m3-src">
+flowchart TB
+  subgraph B16["Bài 16 · Lực Coulomb"]
+    F["F = k|q<sub>1</sub>q<sub>2</sub>| / (εr²)"]:::law
+    FS["<b>F</b> = Σ<b>F</b><sub>i</sub>"]:::law
+  end
+  subgraph B17["Bài 17 · Điện trường"]
+    Ed["<b>E</b> = <b>F</b> / q"]:::def
+    Eq["E = k|Q| / (εr²)"]:::cons
+    ES["<b>E</b> = Σ<b>E</b><sub>i</sub>"]:::cons
+    FqE["<b>F</b> = q<b>E</b>"]:::cons
+  end
+  subgraph B18["Bài 18 · Điện trường đều"]
+    EU["E = U / d"]:::cons
+    ACC["a = |q|E / m"]:::cons
+    TR["y = |q|E x² / (2mv<sub>0</sub>²)"]:::cons
+    TH["tanθ = |q|EL / (mv<sub>0</sub>²)"]:::cons
+    VA["½mv² = |q|U ⇒ v = √(2|q|U/m)"]:::cons
+  end
+  subgraph B1920["Bài 19–20 · Công, thế năng, điện thế"]
+    A["A<sub>MN</sub> = qE·d<sub>MN</sub>"]:::cons
+    AK["A<sub>đường kín</sub> = 0"]:::cons
+    W["A<sub>MN</sub> = W<sub>M</sub> − W<sub>N</sub>"]:::def
+    V["V<sub>M</sub> = W<sub>M</sub> / q = A<sub>M∞</sub> / q"]:::def
+    U["U<sub>MN</sub> = V<sub>M</sub> − V<sub>N</sub> = A<sub>MN</sub> / q"]:::cons
+  end
+  subgraph B21["Bài 21 · Tụ điện"]
+    C["C = Q / U"]:::def
+    CP["C = εε<sub>0</sub>S / d"]:::cons
+    CSS["song song: C = ΣC<sub>i</sub>"]:::cons
+    CNT["nối tiếp: 1/C = Σ1/C<sub>i</sub>"]:::cons
+    WC["W = ½QU = ½CU² = Q²/(2C)"]:::cons
+  end
+
+  Ed -- "thay F Coulomb, q<sub>2</sub> = q" --> Eq
+  F -. "lực trên điện tích thử" .-> Ed
+  FS -- "chia cả hai vế cho q" --> ES
+  Ed -- "nhân q" --> FqE
+  FqE -- "Newton II, E không đổi" --> ACC
+  ACC -- "như ném ngang: x = v<sub>0</sub>t" --> TR
+  TR -- "độ dốc tại x = L" --> TH
+  FqE -- "A = <b>F</b>·<b>MN</b>" --> A
+  A -- "không phụ thuộc đường đi" --> AK
+  AK -- "lực thế ⇒ có thế năng" --> W
+  W -- "chia cho q" --> V
+  V -- "hiệu hai điểm" --> U
+  A -- "chia cho q" --> U
+  U -- "điện trường đều: U = Ed" --> EU
+  U -- "định lí động năng: A = |q|U" --> VA
+  U -- "Q tỉ lệ với U" --> C
+  EU -- "E giữa hai bản tỉ lệ Q/S" --> CP
+  C -- "cùng U, cộng Q" --> CSS
+  C -- "cùng Q, cộng U" --> CNT
+  C -- "công nạp: ∫(q/C)dq" --> WC
+
+  classDef def fill:var(--def-bg),stroke:var(--def),color:var(--ink),stroke-width:1.5px
+  classDef law fill:var(--law-bg),stroke:var(--law),color:var(--ink),stroke-width:1.5px
+  classDef cons fill:var(--cons-bg),stroke:var(--cons),color:var(--ink),stroke-width:1.5px
+</script></div>
+    <p class="hint">Vuốt ngang để xem hết sơ đồ.</p>
+
+    <div class="chains">
+      <h3>Ba chuỗi suy luận cần thuộc</h3>
+      <ol>
+        <li><b>Lực → trường:</b> F Coulomb ÷ q ⇒ E = k|Q|/(εr²); chồng chất lực ÷ q ⇒ chồng chất trường.</li>
+        <li><b>Trường → chuyển động:</b> F = qE ⇒ a = |q|E/m ⇒ quỹ đạo parabol y ∝ x² ⇒ góc lệch tanθ.</li>
+        <li><b>Trường → năng lượng → tụ:</b> A = qEd ⇒ không phụ thuộc đường đi ⇒ thế năng W ⇒ điện thế V = W/q ⇒ U = A/q = Ed ⇒ C = Q/U ⇒ W = ½CU².</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="c4">
+    <h2>Chương 4 · Dòng điện, mạch điện</h2>
+    <p class="lede">Chương này mượn ba kết quả của chương 3 (ô vàng nét đứt). Định luật Ôm cho toàn mạch không phải định luật mới: nó chính là bảo toàn năng lượng.</p>
+    <div class="dg"><div class="mermaid" id="m4"></div><script type="text/plain" id="m4-src">
+flowchart TB
+  X2["E = U / ℓ · Chương 3"]:::ext
+  subgraph B22["Bài 22 · Cường độ dòng điện"]
+    I["I = Δq / Δt"]:::def
+    N["N = It / e"]:::cons
+    SN["I = Snve · v = I / (Sne)"]:::cons
+    I2["I = (|q<sub>+</sub>|n<sub>+</sub>v<sub>+</sub> + |q<sub>−</sub>|n<sub>−</sub>v<sub>−</sub>)S"]:::cons
+  end
+  subgraph B23["Bài 23 · Điện trở, định luật Ôm"]
+    RM["ρ = m / (ne²τ)"]:::cons
+    RT["ρ = ρ<sub>0</sub>[1 + α(t − t<sub>0</sub>)]"]:::law
+    R["R = ρℓ / S"]:::law
+    OHM["I = U / R"]:::law
+    RNT["nối tiếp: R = ΣR<sub>i</sub>, U = ΣU<sub>i</sub>"]:::cons
+    RSS["song song: 1/R = Σ1/R<sub>i</sub>, I = ΣI<sub>i</sub>"]:::cons
+  end
+  X1["U = A / q · Chương 3"]:::ext
+  subgraph B24["Bài 24 · Nguồn điện"]
+    EPS["ε = A / q"]:::def
+    ITM["I = ε / (R + r)"]:::cons
+    UE["U = ε − Ir = IR"]:::cons
+  end
+  subgraph B25["Bài 25 · Năng lượng, công suất"]
+    W["W = UIt"]:::cons
+    P["P = UI"]:::cons
+    PR["P = I²R = U²/R · Q = I²Rt"]:::cons
+    ANG["A<sub>ng</sub> = εIt · P<sub>ng</sub> = εI"]:::cons
+    H["H = U/ε = R/(R + r)"]:::cons
+    PM["P = ε²R/(R + r)² ≤ ε²/(4r), dấu = khi R = r"]:::cons
+    R12["P(R<sub>1</sub>) = P(R<sub>2</sub>) ⇒ R<sub>1</sub>R<sub>2</sub> = r²"]:::cons
+    X3["W = ½CU² · Chương 3"]:::ext
+    CAP["Nạp tụ: A<sub>ng</sub> = Cε², W<sub>C</sub> = ½Cε², Q<sub>nhiệt</sub> = ½Cε²"]:::cons
+  end
+
+  I2 ~~~ X2
+  RNT ~~~ X1
+  RSS ~~~ X1
+  I -- "Δq = Ne" --> N
+  I -- "Δq = n·S·vΔt·e" --> SN
+  SN -- "hai loại hạt tải" --> I2
+  X2 -- "lực eE, trôi trong thời gian τ" --> RM
+  SN -- "v = eEτ/m" --> RM
+  RM -- "nhân ℓ/S" --> R
+  RT -- "đổi theo nhiệt độ" --> R
+  R -- "U = Eℓ, I = Snve" --> OHM
+  OHM -- "dòng chung" --> RNT
+  OHM -- "hiệu điện thế chung" --> RSS
+  X1 -- "cùng dạng: công trên mỗi coulomb" --> EPS
+  X1 -- "A = qU, q = It" --> W
+  W -- "chia cho t" --> P
+  P -- "thay U = IR" --> PR
+  EPS -- "A = qε, q = It" --> ANG
+  ANG -- "εIt = I²Rt + I²rt" --> ITM
+  PR -- "nhiệt trên R và r" --> ITM
+  ITM -- "IR = ε − Ir" --> UE
+  UE -- "P / P<sub>ng</sub>" --> H
+  ANG -- "P / P<sub>ng</sub>" --> H
+  ITM -- "P = I²R, Cauchy" --> PM
+  PM -- "phương trình bậc hai theo R" --> R12
+  ANG -- "q = Cε" --> CAP
+  X3 -- "U = ε khi nạp xong" --> CAP
+
+  classDef def fill:var(--def-bg),stroke:var(--def),color:var(--ink),stroke-width:1.5px
+  classDef law fill:var(--law-bg),stroke:var(--law),color:var(--ink),stroke-width:1.5px
+  classDef cons fill:var(--cons-bg),stroke:var(--cons),color:var(--ink),stroke-width:1.5px
+  classDef ext fill:var(--ext-bg),stroke:var(--ext),color:var(--ink),stroke-width:1.5px,stroke-dasharray:5 4
+</script></div>
+    <p class="hint">Vuốt ngang để xem hết sơ đồ.</p>
+
+    <div class="chains">
+      <h3>Ba chuỗi suy luận cần thuộc</h3>
+      <ol>
+        <li><b>Vi mô → định luật Ôm:</b> I = Snve, v = eEτ/m, E = U/ℓ ⇒ I = U·S/(ρℓ) = U/R.</li>
+        <li><b>Năng lượng → toàn mạch:</b> công nguồn εIt = nhiệt I²Rt + I²rt ⇒ I = ε/(R + r) ⇒ U = ε − Ir ⇒ H = U/ε.</li>
+        <li><b>Công suất cực đại:</b> P = ε²R/(R + r)² ≤ ε²/(4r) khi R = r; hai giá trị R cho cùng P thì R<sub>1</sub>R<sub>2</sub> = r².</li>
+      </ol>
+    </div>
+  </section>
+
+  <p class="lede" style="margin-top:22px">Xem thêm: <a href="chuong3_4_so_do_tong_quan.html">Sơ đồ tổng quan hai chương</a> · <a href="chuong3_dien_truong.html">Chương 3</a> · <a href="chuong4_dong_dien.html">Chương 4</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js" integrity="sha384-WmdflGW9aGfoBdHc4rRyWzYuAjEmDwMdGdiPNacbwfGKxBW/SO6guzuQ76qjnSlr" crossorigin="anonymous"></script>
+<script>
+(function(){
+  if(!window.mermaid) return;
+  var cs=getComputedStyle(document.documentElement);
+  function v(n){return cs.getPropertyValue(n).trim();}
+  // Diagram sources live in text/plain scripts so the browser keeps <sub> tags as text.
+  // Mermaid cannot read CSS variables inside classDef, so resolve them first.
+  document.querySelectorAll('div.mermaid').forEach(function(el){
+    var src=document.getElementById(el.id+'-src').textContent;
+    el.textContent=src.replace(/var\((--[a-z-]+)\)/g,function(_,n){return v(n);});
+  });
+  mermaid.initialize({
+    startOnLoad:false,
+    theme:'base',
+    securityLevel:'loose',
+    flowchart:{curve:'basis',htmlLabels:true,useMaxWidth:true,nodeSpacing:28,rankSpacing:46,padding:10},
+    themeVariables:{
+      fontFamily:'"Noto Serif", Georgia, serif',
+      fontSize:'15px',
+      primaryColor:v('--paper'),primaryTextColor:v('--ink'),primaryBorderColor:v('--line'),
+      lineColor:v('--edge'),textColor:v('--ink'),
+      clusterBkg:v('--group'),clusterBorder:v('--line'),
+      edgeLabelBackground:v('--paper'),titleColor:v('--mute')
+    }
+  });
+  // Measure labels only after the web font is in, or text gets clipped.
+  var ready=document.fonts?Promise.all([document.fonts.load('15px "Noto Serif"'),document.fonts.load('italic 15px "Noto Serif"')]).catch(function(){}):Promise.resolve();
+  ready.then(function(){mermaid.run({querySelector:'div.mermaid'});});
+})();
+</script>
+</body>
+</html>
