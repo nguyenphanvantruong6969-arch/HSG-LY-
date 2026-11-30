@@ -93,6 +93,10 @@ figcaption{font-size:14px;color:var(--mute);text-align:center}
 sub,sup{font-size:.72em}
 footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
 @media (max-width:520px){body{font-size:16px}section.step{padding:14px 14px 10px}.f{font-size:16px}}
+
+/* insight line */
+.ins{border-left:4px solid var(--green);background:var(--green-bg);border-radius:0 8px 8px 0;padding:8px 14px;margin:14px 0 0;font-style:italic}
+.ins .lab{color:var(--green);font-style:normal}
 </style>
 </head>
 <body>
@@ -125,6 +129,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   </div>
   <div class="adult"><span class="lab">Người lớn nói</span>Điện trường trong vật dẫn làm hạt tải trôi có hướng (<b>I</b>). Vật dẫn cản lại (<b>R</b>). Nguồn duy trì dòng bằng lực lạ (<b>ε, r</b>). Năng lượng điện chuyển thành nhiệt, ánh sáng, cơ năng (<b>W, P, H</b>).</div>
   <div class="chain"><span>B22 · I</span><i>→</i><span>B23 · R, Ôm</span><i>→</i><span>B24 · ε, r</span><i>→</i><span>B25 · W, P, H</span></div>
+  <div class="ins"><span class="lab">💡 Insight</span>Mạch điện chỉ tuân theo hai định luật bảo toàn. Điện tích không mất: dòng vào một nút bằng dòng ra. Năng lượng không mất: máy bơm cho bao nhiêu thì mạch tiêu hết bấy nhiêu.</div>
   <div class="foot"><a href="chuong4_dong_dien.html#map">Bản đồ chương ↗</a><label><input type="checkbox" data-step="s0"> Đã hiểu</label></div>
 </section>
 
@@ -141,6 +146,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   </table></div>
   <div class="trap"><span class="lab">Bẫy</span>Câu "sáng như nhau" chỉ đúng khi ắc quy gần như không có điện trở trong (r ≪ R<sub>tđ</sub>). Nếu r đáng kể, mắc thêm bóng thì U giảm và các bóng mờ đi (bước 9).</div>
   <details class="check"><summary>Thử 30 giây: ắc quy "biết" phải cấp dòng gấp 3 bằng cách nào?</summary><p>Nó không cần "biết" gì cả. Mỗi nhánh nối thẳng vào hai cực, cùng 12 V đẩy dòng qua từng nhánh một cách độc lập. Tới chỗ nút, các dòng tự cộng lại với nhau.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Điện trong nhà được mắc song song, nên thiết bị nào cũng nhận 220 V và bật thêm thiết bị thì đồng hồ điện chạy nhanh hơn. Đó chính là câu chuyện 3 bóng đèn.</div>
   <div class="foot"><a href="chuong4_dong_dien.html#comic">Truyện tranh ↗</a><label><input type="checkbox" data-step="s1"> Đã hiểu</label></div>
 </section>
 
@@ -151,6 +157,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="adult"><span class="lab">Người lớn nói</span>Dòng điện là dòng dịch chuyển <b>có hướng</b> của các điện tích. <b>Chiều quy ước</b> là chiều đi của điện tích dương, tức là <b>ngược</b> chiều đi của electron. Trong kim loại, hạt tải điện là electron tự do.</div>
   <div class="trap"><span class="lab">Bẫy</span>"Dòng điện là dòng electron nên chiều dòng điện là chiều electron": sai, chiều dòng điện ngược chiều electron.</div>
   <details class="check"><summary>Thử 30 giây: electron trong dây đi từ trái sang phải. Dòng điện có chiều nào?</summary><p>Từ phải sang trái.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Chiều quy ước được chọn trước khi người ta biết có electron. Chọn "sai chiều" nhưng mọi công thức vẫn đúng, vì điện tích âm đi sang trái tương đương điện tích dương đi sang phải.</div>
   <div class="foot"><a href="chuong4_dong_dien.html#s22">Bài 22 ↗</a><label><input type="checkbox" data-step="s2"> Đã hiểu</label></div>
 </section>
 
@@ -162,6 +169,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="adult"><span class="lab">Người lớn nói</span>I = Δq/Δt là một <b>định nghĩa</b>, không phải điều cần chứng minh. Điện tích bị lượng tử hoá (không có "nửa electron") nên Δq = N·e. Khi I thay đổi theo thời gian, q bằng <b>diện tích dưới đồ thị I–t</b>.</div>
   <div class="trap"><span class="lab">Bẫy</span>Quên đổi phút ra giây, hoặc mAh ra C. Dùng q = I·t khi I thay đổi theo thời gian (phải lấy diện tích dưới đồ thị).</div>
   <details class="check"><summary>Thử 30 giây: pin dự phòng 10 000 mAh chứa bao nhiêu coulomb?</summary><p>10 Ah × 3600 = 36 000 C.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>I = Δq/Δt có cùng dạng với v = Δx/Δt. Vì vậy diện tích dưới đồ thị I–t là q, giống như diện tích dưới đồ thị v–t là quãng đường.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p1">CM1 ↗</a> · <a href="chuong4_dong_dien.html#d1">Bài D1 ↗</a></span><label><input type="checkbox" data-step="s3"> Đã hiểu</label></div>
 </section>
 
@@ -183,6 +191,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="f">I = S·n·v·e &nbsp;&nbsp;⇔&nbsp;&nbsp; v = I / (S·n·e)<small>S (m²), n là số electron tự do trong mỗi m³ (đồng ≈ 8,5·10<sup>28</sup>), v (m/s). Dung dịch: I = (|q<sub>+</sub>|n<sub>+</sub>v<sub>+</sub> + |q<sub>−</sub>|n<sub>−</sub>v<sub>−</sub>)·S, hai loại ion cộng dòng với nhau.</small></div>
   <div class="trap"><span class="lab">Bẫy</span>"Electron chạy với tốc độ ánh sáng": sai, đó là tốc độ lan của tín hiệu. Đề cho đường kính thì phải dùng S = πd²/4, không phải πd². Trong dung dịch, ion dương và ion âm trôi ngược chiều nhau nhưng dòng của chúng <b>cộng</b> lại chứ không triệt tiêu.</div>
   <details class="check"><summary>Thử 30 giây: hai dây đồng nối tiếp, đường kính dây A gấp đôi dây B. Electron ở dây nào trôi nhanh hơn, nhanh hơn mấy lần?</summary><p>Dây B. Cùng I, cùng n, mà S<sub>A</sub> = 4S<sub>B</sub>, nên v<sub>B</sub> = 4v<sub>A</sub>. Chỗ ống hẹp thì nước phải chảy nhanh hơn.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Điện năng truyền đi nhanh không phải nhờ electron chạy nhanh mà nhờ điện trường lan nhanh: năng lượng đi theo trường, còn electron chỉ nhích tại chỗ.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p2">CM2 ↗</a> · <a href="chuong4_dong_dien.html#p3">CM3 ↗</a> · <a href="chuong4_dong_dien.html#d2">Bài D2 ↗</a></span><label><input type="checkbox" data-step="s4"> Đã hiểu</label></div>
 </section>
 
@@ -200,6 +209,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   </table></div>
   <div class="trap"><span class="lab">Bẫy</span>"Kéo dài gấp đôi thì R gấp đôi": sai, R gấp 4. Đơn vị của ρ là Ω·m, không phải Ω/m. Bóng đèn đo lúc nguội có R nhỏ hơn nhiều so với lúc đang sáng.</div>
   <details class="check"><summary>Thử 30 giây: dây 10 Ω bị kéo dãn đều cho dài gấp 3. R mới bằng bao nhiêu?</summary><p>3² × 10 = 90 Ω.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Điện trở tăng theo nhiệt độ là lý do bóng dây tóc hay đứt lúc vừa bật: khi còn nguội R nhỏ, nên dòng khởi động lớn gấp 10–15 lần bình thường.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p4">CM4 ↗</a> · <a href="chuong4_dong_dien.html#p5">CM5 ↗</a> · <a href="chuong4_dong_dien.html#d3">Bài D3 ↗</a></span><label><input type="checkbox" data-step="s5"> Đã hiểu</label></div>
 </section>
 
@@ -211,6 +221,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="adult"><span class="lab">Người lớn nói</span>Đây là định luật <b>thực nghiệm</b> (Ohm đo năm 1827). Công thức R = U/I là định nghĩa, luôn dùng được. Nội dung của định luật là: với kim loại ở <b>nhiệt độ không đổi</b> thì R là hằng số. Giải thích vi mô: ρ = m/(ne²τ), trong đó τ là thời gian giữa hai lần va chạm.</div>
   <div class="trap"><span class="lab">Bẫy</span>Đồ thị I–U (trục ngang là U) có độ dốc 1/R, nên đường dốc hơn thì R <b>nhỏ</b> hơn. Đồ thị U–I thì độ dốc bằng R. <b>Luôn đọc nhãn trục trước.</b> Đèn dây tóc cho đường cong, không tuân theo Ôm theo nghĩa R không phải hằng số.</div>
   <details class="check"><summary>Thử 30 giây: "R = U/I, vậy tăng U thì R tăng." Đúng hay sai?</summary><p>Sai. Tăng U thì I tăng theo, tỉ số U/I giữ nguyên. R là đặc trưng của vật dẫn, không phụ thuộc U.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Định luật Ôm là tính chất của một số vật liệu ở nhiệt độ ổn định, không phải luật tuyệt đối của tự nhiên. R = U/I lúc nào cũng tính được; còn "R là hằng số" mới là nội dung của định luật.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p6">CM6 ↗</a> · <a href="chuong4_dong_dien.html#d4">Bài D4 ↗</a></span><label><input type="checkbox" data-step="s6"> Đã hiểu</label></div>
 </section>
 
@@ -249,6 +260,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="adult"><span class="lab">Người lớn nói</span>Chỉ cần hai định luật bảo toàn. (1) Điện tích không tích tụ, nên dòng vào một nút bằng dòng ra. (2) Hiệu điện thế cộng được dọc theo một đường đi. Điện trở mắc song song luôn <b>nhỏ hơn</b> điện trở nhỏ nhất trong các nhánh.</div>
   <div class="trap"><span class="lab">Bẫy</span>Tính xong 1/R<sub>tđ</sub> rồi quên lấy nghịch đảo. Dùng "(R₁ + R₂)/2" cho mạch song song (chỉ đúng khi hai R bằng nhau, và đó là trung bình chứ không phải R<sub>tđ</sub>). Mạch hỗn hợp thì thu gọn <b>từ trong ra ngoài</b>.</div>
   <details class="check"><summary>Thử 30 giây: có ba điện trở 6 Ω. Ghép thế nào để được 9 Ω?</summary><p>Mắc hai cái song song (được 3 Ω), rồi nối tiếp với cái thứ ba: 3 + 6 = 9 Ω.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Mạch phức tạp nào cũng thu gọn được về một R<sub>tđ</sub>. Kỹ năng cốt lõi là nhận ra hai phần nào thật sự nối tiếp (cùng I) và phần nào thật sự song song (cùng hai nút).</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p7">CM7 ↗</a> · <a href="chuong4_dong_dien.html#d5">Bài D5 ↗</a></span><label><input type="checkbox" data-step="s7"> Đã hiểu</label></div>
 </section>
 
@@ -266,6 +278,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   </table></div>
   <div class="trap"><span class="lab">Bẫy</span>"Nguồn tạo ra điện tích": sai, nguồn chỉ bơm điện tích có sẵn. "ε là hiệu điện thế giữa hai cực": chỉ đúng khi mạch hở. PDF ghi suất điện động là "E", rất dễ nhầm với cường độ điện trường.</div>
   <details class="check"><summary>Thử 30 giây: lực lạ sinh công 24 J khi chuyển 2 C. ε bằng bao nhiêu?</summary><p>ε = 24 / 2 = 12 V.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>ε và U cùng đơn vị vôn vì cùng là "năng lượng trên mỗi coulomb". Khác nhau ở chiều chuyển hoá: ε là năng lượng cho vào, U là năng lượng lấy ra.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p8">CM8 ↗</a> · <a href="chuong4_dong_dien.html#d6">Bài D6 ↗</a></span><label><input type="checkbox" data-step="s8"> Đã hiểu</label></div>
 </section>
 
@@ -277,6 +290,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="adult"><span class="lab">Người lớn nói</span>Bảo toàn năng lượng trong thời gian t: phần lực lạ cấp vào bằng phần toả nhiệt ở mạch ngoài cộng phần toả nhiệt trong nguồn, tức εIt = I²Rt + I²rt. Chia hai vế cho It được ε = I(R + r).</div>
   <div class="trap"><span class="lab">Bẫy</span>Dùng I = ε/R (quên r). Nghĩ rằng "vôn kế mắc vào hai cực luôn chỉ ε" (chỉ đúng khi mạch hở). Viết U = ε + Ir cho nguồn đang phát (dấu + chỉ dùng khi nguồn đang được nạp).</div>
   <details class="check"><summary>Thử 30 giây: ắc quy hở mạch chỉ 12,6 V. Nối đèn vào thì chỉ 12,0 V và dòng là 6 A. Tính r.</summary><p>r = (ε − U)/I = 0,6 / 6 = 0,1 Ω.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>U = ε − Ir giải thích vì sao đèn ô tô mờ đi lúc đề máy: động cơ đề hút dòng rất lớn, nên phần sụt thế Ir trong ắc quy tăng vọt.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p9">CM9 ↗</a> · <a href="chuong4_dong_dien.html#d6">Bài D6 ↗</a></span><label><input type="checkbox" data-step="s9"> Đã hiểu</label></div>
 </section>
 
@@ -288,6 +302,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="adult"><span class="lab">Người lớn nói</span>Điện năng là công của lực điện: A = qU, mà q = It. Công thức P = UI đúng cho <b>mọi</b> đoạn mạch. Riêng động cơ: UI = I²R + P<sub>cơ</sub>, nên I²R chỉ là phần biến thành nhiệt.</div>
   <div class="trap"><span class="lab">Bẫy</span>Bóng 220 V – 100 W cắm vào 110 V <b>không</b> cho 50 W. Vì R coi như không đổi nên P = U²/R giảm còn 1/4, tức 25 W. Muốn so sánh độ sáng: mắc nối tiếp thì dùng I²R (vì I chung); mắc song song thì dùng U²/R (vì U chung). Nối tiếp hai bóng thì bóng có công suất định mức <b>nhỏ</b> lại sáng hơn.</div>
   <details class="check"><summary>Thử 30 giây: động cơ dùng 12 V, chạy dòng 2 A, cuộn dây 1 Ω. Tính công suất tiêu thụ và công suất cơ.</summary><p>Tiêu thụ P = UI = 24 W. Nhiệt I²R = 4 W. Cơ: 24 − 4 = 20 W. Tính U²/R = 144 W là sai, vì động cơ không phải điện trở thuần.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Truyền tải điện đi xa phải dùng điện áp cao: với cùng P = UI, U càng lớn thì I càng nhỏ, và hao phí I²R trên dây giảm theo bình phương của U.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p10">CM10 ↗</a> · <a href="chuong4_dong_dien.html#d7">Bài D7 ↗</a></span><label><input type="checkbox" data-step="s10"> Đã hiểu</label></div>
 </section>
 
@@ -298,6 +313,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="f">P<sub>ng</sub> = ε·I &nbsp;&nbsp;·&nbsp;&nbsp; H = U/ε = R/(R + r)<small>Hao phí P<sub>ng</sub> − P = I²r là nhiệt toả ra trong nguồn. Dạng R/(R + r) chỉ dùng khi mạch ngoài toàn là điện trở thuần.</small></div>
   <div class="trap"><span class="lab">Bẫy</span>Viết đảo thành H = r/(R + r). Nhầm P<sub>ng</sub> = UI (đúng phải là εI). Dùng R/(R + r) khi mạch ngoài có động cơ hoặc ắc quy đang nạp (khi đó chỉ dùng H = U/ε).</div>
   <details class="check"><summary>Thử 30 giây: nguồn có hiệu suất 75% khi nối với R = 6 Ω. Tính r.</summary><p>R/(R + r) = 0,75, nên R + r = 8, suy ra r = 2 Ω.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Hiệu suất cao và công suất lớn là hai mục tiêu ngược nhau. R ≫ r cho H gần 100% nhưng dòng nhỏ; sự đánh đổi này xuất hiện trong mọi bài nguồn điện.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p11">CM11 ↗</a> · <a href="chuong4_dong_dien.html#d8">Bài D8 ↗</a></span><label><input type="checkbox" data-step="s11"> Đã hiểu</label></div>
 </section>
 
@@ -308,6 +324,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="f">P = ε²R / (R + r)² &nbsp;&nbsp;≤&nbsp;&nbsp; P<sub>max</sub> = ε² / (4r) khi R = r<small>Lúc đó H = 50%. Hai giá trị R cho cùng một P thì thoả mãn R₁·R₂ = r² ("tích bằng bình phương"). Chứng minh bằng bất đẳng thức Cô-si hoặc định lý Vi-ét.</small></div>
   <div class="trap"><span class="lab">Bẫy</span>"Công suất lớn nhất thì hiệu suất lớn nhất": sai, khi đó H chỉ bằng 50%. Nếu đề hỏi công suất trên <b>một</b> điện trở trong khi mạch còn điện trở khác, phải gộp các điện trở khác vào thành "r tương đương" trước.</div>
   <details class="check"><summary>Thử 30 giây: nguồn ε = 9 V, r = 3 Ω. P<sub>max</sub> bằng bao nhiêu?</summary><p>P<sub>max</sub> = 81 / 12 = 6,75 W, đạt được khi R = 3 Ω.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>R = r là ví dụ đầu tiên của "phối hợp trở kháng", nguyên lý dùng cho loa và ăng-ten: muốn truyền nhiều công suất nhất thì tải phải khớp với nguồn.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p12">CM12 ↗</a> · <a href="chuong4_dong_dien.html#d8">Bài D8 ↗</a></span><label><input type="checkbox" data-step="s12"> Đã hiểu</label></div>
 </section>
 
@@ -318,6 +335,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
   <div class="f">A<sub>ng</sub> = Cε² &nbsp;&nbsp;·&nbsp;&nbsp; W<sub>C</sub> = ½Cε² &nbsp;&nbsp;·&nbsp;&nbsp; Q<sub>nhiệt</sub> = ½Cε²<small>Nhiệt toả ra không phụ thuộc R. Nếu nguồn có r thì nhiệt chia theo tỉ lệ R : r.</small></div>
   <div class="trap"><span class="lab">Bẫy</span>Viết A<sub>ng</sub> = ½Qε (nhầm với năng lượng tụ). Nghĩ rằng "R nhỏ thì toả ít nhiệt" (sai: tổng nhiệt không đổi, chỉ thời gian nạp thay đổi).</div>
   <details class="check"><summary>Thử 30 giây: nạp tụ 50 μF bằng nguồn 6 V, lần đầu qua R = 10 kΩ, lần sau qua R = 100 Ω. Nhiệt toả ra mỗi lần là bao nhiêu?</summary><p>Cả hai lần đều bằng ½·50·10<sup>−6</sup>·36 = 0,9 mJ.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Kết quả "mất đúng một nửa" không phụ thuộc R là ví dụ đẹp của sức mạnh định luật bảo toàn năng lượng: không cần biết I(t) vẫn ra được đáp số.</div>
   <div class="foot"><span><a href="chuong4_dong_dien.html#p13">CM13 ↗</a> · <a href="chuong4_dong_dien.html#d9">Bài D9 ↗</a></span><label><input type="checkbox" data-step="s13"> Đã hiểu</label></div>
 </section>
 
@@ -337,6 +355,7 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
     <tr><td>Ống vừa khít máy bơm</td><td>P<sub>max</sub></td><td>R = r, P<sub>max</sub> = ε²/4r, H = 50%</td></tr>
   </table></div>
   <div class="kid"><span class="lab">Tự nói lại</span>Gấp trang này lại, rồi kể bằng lời của em: "Bật công tắc thì chuyện gì xảy ra, từ cái pin tới bóng đèn sáng." Nếu kể trôi chảy mà dùng đủ các chữ I, R, ε, r, P, H thì em đã hiểu chương này.</div>
+  <div class="ins"><span class="lab">💡 Insight</span>Chương 4 là Chương 3 "chạy liên tục": U, A = qU và năng lượng tụ đều được dùng lại, chỉ thêm dòng chảy I và máy bơm ε để giữ cho dòng không dừng.</div>
   <div class="foot"><a href="chuong4_dong_dien.html#cheat">Bảng công thức đầy đủ ↗</a><a href="chuong4_dong_dien.html#bt">63 bài luyện ↗</a></div>
 </section>
 

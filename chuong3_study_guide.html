@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 3 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#FBF6E9; --paper:#fffdf6; --ink:#111111; --mute:#5c5446; --line:#d9cfb8;
+  --blue:#1f4e79; --blue-bg:#e6edf3;
+  --kid:#7a4b00; --kid-bg:#fff1d1;
+  --green:#2f6b3a; --green-bg:#e5f0e3;
+  --red:#9b2c2c; --red-bg:#f7e3df;
+  --chip:#f3eee0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1814; --paper:#23201b; --ink:#f1ece0; --mute:#b5ab98; --line:#3d382f;
+    --blue:#8db8e0; --blue-bg:#1e2a36;
+    --kid:#f3c66b; --kid-bg:#33291a;
+    --green:#8fcf98; --green-bg:#1d2b1f;
+    --red:#f0a097; --red-bg:#341f1d;
+    --chip:#2c2822;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1814; --paper:#23201b; --ink:#f1ece0; --mute:#b5ab98; --line:#3d382f;
+  --blue:#8db8e0; --blue-bg:#1e2a36;
+  --kid:#f3c66b; --kid-bg:#33291a;
+  --green:#8fcf98; --green-bg:#1d2b1f;
+  --red:#f0a097; --red-bg:#341f1d;
+  --chip:#2c2822;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Serif",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3,.sans{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:22px;line-height:1.3;margin:0}
+h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
+a{color:var(--blue)}
+.lede{color:var(--mute);margin:0 0 20px}
+.kicker{font-family:"Be Vietnam Pro",sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:24px}
+
+/* sticky step nav */
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.steps a{flex:0 0 auto;font:600 13px/1 "Be Vietnam Pro",sans-serif;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--paper)}
+nav.steps a.done{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+#theme{flex:0 0 auto;margin-left:auto;font:600 13px/1 "Be Vietnam Pro",sans-serif;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--paper);color:var(--ink);cursor:pointer}
+
+/* cast of characters */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0 8px}
+.cast div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.45}
+.cast b{display:block;font-family:"Be Vietnam Pro",sans-serif}
+.cast .sym{font-family:"Be Vietnam Pro",sans-serif;color:var(--blue);font-weight:700}
+
+/* step card */
+section.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:22px 0}
+.step-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.num{flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 16px "Be Vietnam Pro",sans-serif}
+.src{font:500 12px "Be Vietnam Pro",sans-serif;color:var(--mute);margin-top:2px}
+.kid{background:var(--kid-bg);border-left:4px solid var(--kid);border-radius:8px;padding:10px 14px;margin:12px 0}
+.kid .lab,.adult .lab,.trap .lab{font:700 12px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.kid .lab{color:var(--kid)}
+.adult{border-left:4px solid var(--blue);padding:4px 14px;margin:12px 0}
+.adult .lab{color:var(--blue)}
+.f{font-family:"Be Vietnam Pro",sans-serif;background:var(--blue-bg);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;overflow-x:auto;white-space:nowrap}
+.f small{display:block;white-space:normal;font-size:14px;color:var(--mute);font-weight:500;margin-top:4px}
+.trap{background:var(--red-bg);border-radius:8px;padding:10px 14px;margin:12px 0}
+.trap .lab{color:var(--red)}
+details.check{background:var(--green-bg);border-radius:8px;padding:10px 14px;margin:12px 0}
+details.check summary{cursor:pointer;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--green)}
+details.check p{margin:8px 0 2px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font:500 14px "Be Vietnam Pro",sans-serif}
+.foot label{cursor:pointer;display:flex;gap:6px;align-items:center}
+.foot input{width:18px;height:18px;accent-color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:"Be Vietnam Pro",sans-serif;background:var(--chip)}
+.tbl{overflow-x:auto}
+figure{margin:14px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);text-align:center}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 14px "Be Vietnam Pro",sans-serif;margin:10px 0}
+.chain span{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.chain i{font-style:normal;color:var(--mute)}
+.progress{font:600 14px "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.bar{height:8px;background:var(--chip);border-radius:999px;overflow:hidden;margin:6px 0 0}
+.bar div{height:100%;width:0;background:var(--green);transition:width .3s}
+sub,sup{font-size:.72em}
+footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media (max-width:520px){body{font-size:16px}section.step{padding:14px 14px 10px}.f{font-size:16px}}
+
+/* unit box */
+.u{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;background:var(--chip)}
+.u .lab,.ins .lab{font:700 12px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--mute)}
+.ur{display:grid;grid-template-columns:64px 1fr 1fr;gap:2px 10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.ur:first-of-type{border-top:0}
+.ur b{font-family:"Be Vietnam Pro",sans-serif;color:var(--blue)}
+.ur .si{font-family:"Be Vietnam Pro",sans-serif;font-weight:600}
+.ur .cv{grid-column:2 / -1;color:var(--mute);font-size:14px}
+.ur .cv:empty{display:none}
+.uc{border-top:1px solid var(--line);padding-top:6px;margin-top:2px;font-size:14px}
+@media (max-width:520px){.ur{grid-template-columns:48px 1fr}.ur .si{grid-column:2}}
+
+/* insight line */
+.ins{border-left:4px solid var(--green);background:var(--green-bg);border-radius:0 8px 8px 0;padding:8px 14px;margin:14px 0 0;font-style:italic}
+.ins .lab{color:var(--green);font-style:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker">Chương 3 · Điện trường · Study guide</p>
+<h1>Hiểu Chương 3 theo đúng thứ tự, kể như cho bé 5 tuổi</h1>
+<p class="lede">Đi theo đúng thứ tự của <a href="chuong3_dien_truong.html">file Chương 3 đầy đủ</a>, gồm 15 bước. Mỗi bước có: câu chuyện cho bé 5 tuổi, câu nói chính xác của "người lớn", công thức, <b>ô đơn vị</b> (ký hiệu, đơn vị SI, các phép đổi hay gặp), cái bẫy, và một câu tự kiểm tra trong 30 giây. Khi cần chứng minh hay bài luyện, bấm vào link CM/D.</p>
+
+<nav class="steps" aria-label="Các bước">
+  <a href="#s0">0 Nhân vật</a><a href="#s1">1 Điện tích</a><a href="#s2">2 Coulomb</a><a href="#s3">3 Chồng lực</a><a href="#s4">4 E</a><a href="#s5">5 Chồng E</a><a href="#s6">6 Đường sức</a><a href="#s7">7 Trường đều</a><a href="#s8">8 Ném ngang</a><a href="#s9">9 Tăng tốc</a><a href="#s10">10 Công</a><a href="#s11">11 Thế năng</a><a href="#s12">12 Điện thế</a><a href="#s13">13 Tụ</a><a href="#s14">14 Ghép tụ</a><a href="#s15">15 W tụ</a><a href="#units">Bảng đơn vị</a><a href="#recap">Tổng kết</a>
+  <button id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
+</nav>
+
+<div class="progress" style="margin-top:16px">Tiến độ: <span id="pcount">0</span>/17 bước <div class="bar"><div id="pbar"></div></div></div>
+
+<!-- 0 -->
+<section class="step" id="s0">
+  <div class="step-head"><div class="num">0</div><div><h2>Gặp dàn nhân vật: ngọn đồi và nam châm tí hon</h2><div class="src">Cả chương chỉ dùng một câu chuyện này</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Mỗi điện tích là một <b>viên bi có nam châm</b>: bi "+" và bi "−". Quanh mỗi viên bi có một <b>cơn gió vô hình</b> (điện trường) đẩy hoặc kéo các viên bi khác. Đi "xuôi gió" thì giống <b>lăn xuống dốc</b>: được thêm sức. Đi "ngược gió" thì giống <b>leo lên dốc</b>: phải tốn sức. Tụ điện là một <b>cái xô</b> để cất bi cùng với sức của chúng.</div>
+  <div class="cast">
+    <div><b>Viên bi có nam châm</b><span class="sym">q</span> = điện tích</div>
+    <div><b>Lực hút/đẩy giữa hai bi</b><span class="sym">F</span> = lực Coulomb</div>
+    <div><b>Lớp đệm làm yếu lực</b><span class="sym">ε</span> = hằng số điện môi</div>
+    <div><b>Cơn gió vô hình</b><span class="sym">E</span> = cường độ điện trường</div>
+    <div><b>Độ cao của đồi</b><span class="sym">V, U</span> = điện thế, hiệu điện thế</div>
+    <div><b>Sức có sẵn khi bi ở trên cao</b><span class="sym">W</span> = thế năng điện</div>
+    <div><b>Sức tiêu khi bi lăn</b><span class="sym">A</span> = công của lực điện</div>
+    <div><b>Cái xô chứa bi</b><span class="sym">C</span> = điện dung của tụ</div>
+  </div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Điện tích sinh ra điện trường. Điện trường tác dụng lực lên điện tích khác. Lực làm điện tích di chuyển nên có công, từ đó định nghĩa thế năng và điện thế. Năng lượng đó có thể được cất trong tụ điện.</div>
+  <div class="chain"><span>B16 · F</span><i>→</i><span>B17 · E</span><i>→</i><span>B18 · trường đều</span><i>→</i><span>B19–20 · A, W, V</span><i>→</i><span>B21 · C, W tụ</span></div>
+  <div class="ins"><span class="lab">💡 Insight</span>Cả Chương 3 thật ra là "trọng trường phiên bản điện": thay m bằng q, g bằng E, h bằng d là ra gần hết công thức.</div>
+  <div class="foot"><a href="chuong3_dien_truong.html#map">Bản đồ chương ↗</a><label><input type="checkbox" data-step="s0"> Đã hiểu</label></div>
+</section>
+
+<!-- 1 -->
+<section class="step" id="s1">
+  <div class="step-head"><div class="num">1</div><div><h2>Điện tích và tương tác điện</h2><div class="src">Bài 16.1 · PDF tr.1–2</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Cọ thước nhựa vào tóc: các hạt electron tí hon "nhảy" từ tóc sang thước. Thước có thừa electron nên thành "−", tóc bị thiếu electron nên thành "+". Hai bên trái dấu nên hút nhau, và tóc dựng lên theo thước. <b>Cùng dấu đẩy, trái dấu hút.</b></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Vật nhiễm điện bằng ba cách: cọ xát, tiếp xúc, hưởng ứng. Thứ di chuyển luôn là <b>electron</b>, không bao giờ là proton. Điện tích điểm là vật tích điện có kích thước rất nhỏ so với khoảng cách đang xét.</div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>q</b><span>điện tích</span><span class="si">C (coulomb)</span><span class="cv">1 μC = 10⁻⁶ C · 1 nC = 10⁻⁹ C · 1 pC = 10⁻¹² C</span></div>
+    <div class="ur"><b>e</b><span>điện tích nguyên tố</span><span class="si">1,6·10⁻¹⁹ C</span><span class="cv">1 C ≈ 6,25·10¹⁸ electron; q = n·e</span></div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>"Vật nhiễm điện dương vì nhận thêm proton": sai, nó <b>mất</b> electron. Đề cho nC hoặc μC mà quên đổi ra C.</div>
+  <details class="check"><summary>Thử 30 giây: một quả cầu thiếu 5·10¹⁰ electron. Điện tích của nó bằng bao nhiêu?</summary><p>q = +5·10¹⁰ × 1,6·10⁻¹⁹ = +8·10⁻⁹ C = +8 nC.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Điện tích không tự sinh ra cũng không tự mất đi. Mọi kiểu nhiễm điện chỉ là electron đổi chỗ, nên tổng điện tích của một hệ cô lập luôn được bảo toàn.</div>
+  <div class="foot"><a href="chuong3_dien_truong.html#s16">Bài 16 ↗</a><label><input type="checkbox" data-step="s1"> Đã hiểu</label></div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2">
+  <div class="step-head"><div class="num">2</div><div><h2>Định luật Coulomb</h2><div class="src">Bài 16.2 · CM1, CM2</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Hai viên bi nam châm: <b>bi càng "mạnh"</b> (q lớn) thì kéo càng mạnh. <b>Đứng xa gấp đôi</b> thì lực chỉ còn 1/4, xa gấp ba thì còn 1/9. Đặt hai viên bi vào nước hay dầu (có <b>lớp đệm ε</b>) thì lực bị yếu đi ε lần.</div>
+  <div class="f">F = k·|q₁q₂| / (ε·r²) &nbsp;&nbsp;·&nbsp;&nbsp; k = 1/(4πε₀) ≈ 9·10⁹<small>Chân không và không khí: ε = 1. Lực giữa hai điện tích luôn trực đối, đúng định luật III Newton.</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Đây là định luật <b>thực nghiệm</b>: đo ra được chứ không suy ra từ định luật nào khác. Điều kiện áp dụng: điện tích điểm, đứng yên, môi trường đồng chất. Lấy <b>độ lớn</b> trong công thức, rồi xét chiều đẩy/hút bằng quy tắc dấu.</div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>F</b><span>lực điện</span><span class="si">N</span><span class="cv"></span></div>
+    <div class="ur"><b>r</b><span>khoảng cách</span><span class="si">m</span><span class="cv">1 cm = 10⁻² m · 1 mm = 10⁻³ m. <b>Nhớ bình phương sau khi đổi:</b> (3 cm)² = 9·10⁻⁴ m²</span></div>
+    <div class="ur"><b>k</b><span>hằng số Coulomb</span><span class="si">N·m²/C²</span><span class="cv">9·10⁹ N·m²/C²</span></div>
+    <div class="ur"><b>ε₀</b><span>hằng số điện</span><span class="si">C²/(N·m²)</span><span class="cv">8,85·10⁻¹² C²/(N·m²)</span></div>
+    <div class="ur"><b>ε</b><span>hằng số điện môi</span><span class="si">không có đơn vị</span><span class="cv">ε ≥ 1</span></div>
+    <div class="uc">Kiểm tra đơn vị: (N·m²/C²)·C·C / m² = <b>N</b> ✓</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Thay dấu âm của q vào rồi kết luận "F âm nghĩa là lực hướng ngược lại" khi chưa chọn trục. Quên chia cho ε khi đề nói đặt trong dầu hay nước.</div>
+  <details class="check"><summary>Thử 30 giây: hai điện tích có lực F. Tăng r lên 3 lần rồi đặt vào dầu có ε = 3. Lực mới bằng bao nhiêu?</summary><p>F/9 do khoảng cách, rồi chia tiếp 3 do dầu, được F/27.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Giữa proton và electron, lực điện mạnh hơn lực hấp dẫn khoảng 10³⁹ lần. Hằng ngày ta không thấy lực điện chỉ vì vật thường trung hoà: phần + và phần − gần như bằng nhau.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p1">CM1 ↗</a> · <a href="chuong3_dien_truong.html#p2">CM2 ↗</a> · <a href="chuong3_dien_truong.html#d1">Bài D1 ↗</a></span><label><input type="checkbox" data-step="s2"> Đã hiểu</label></div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3">
+  <div class="step-head"><div class="num">3</div><div><h2>Chồng chất lực điện</h2><div class="src">Bài 16.3 · CM3</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Một viên bi bị <b>hai bạn cùng kéo</b> theo hai hướng khác nhau. Viên bi sẽ đi theo "hướng gộp" của cả hai lực, giống trò kéo co nhiều dây. Mỗi bạn kéo riêng, không ai làm phiền ai.</div>
+  <div class="f">F⃗ = F⃗₁ + F⃗₂ + … &nbsp;&nbsp;·&nbsp;&nbsp; F² = F₁² + F₂² + 2F₁F₂·cosα<small>Cùng chiều thì cộng độ lớn, ngược chiều thì trừ, vuông góc thì dùng Pythagore. Hai lực bằng nhau F₁, hợp với nhau góc α: F = 2F₁·cos(α/2).</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>F</b><span>lực tổng hợp</span><span class="si">N</span><span class="cv">Cộng <b>vectơ</b>, không cộng độ lớn một cách mù quáng</span></div>
+    <div class="ur"><b>α</b><span>góc giữa hai lực</span><span class="si">độ hoặc rad</span><span class="cv">Tam giác đều: α = 60°; hình vuông: 90°</span></div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Cộng thẳng F₁ + F₂ khi hai lực không cùng phương. Vẽ sai chiều một lực vì quên xét dấu của điện tích.</div>
+  <details class="check"><summary>Thử 30 giây: ba điện tích dương bằng nhau ở ba đỉnh một tam giác đều. Lực lên mỗi điện tích bằng mấy lần F₁ (lực giữa hai điện tích)?</summary><p>2F₁·cos30° = √3·F₁, hướng ra ngoài dọc theo đường cao.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Chồng chất là lý do bài khó vẫn giải được: tách thành nhiều cặp hai điện tích, giải từng cặp, rồi cộng vectơ lại.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p3">CM3 ↗</a> · <a href="chuong3_dien_truong.html#d2">Bài D2 ↗</a></span><label><input type="checkbox" data-step="s3"> Đã hiểu</label></div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4">
+  <div class="step-head"><div class="num">4</div><div><h2>Điện trường và cường độ điện trường E</h2><div class="src">Bài 17.1 · CM4</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Muốn biết gió mạnh hay yếu thì nhìn <b>lá cờ</b>: cờ bay phấp phới là gió mạnh. Điện tích thử q chính là "lá cờ". Nhưng nhớ: <b>gió vẫn có ở đó dù không cắm cờ</b>. Điện trường cũng vậy, nó có sẵn quanh điện tích Q.</div>
+  <div class="f">E⃗ = F⃗ / q &nbsp;&nbsp;·&nbsp;&nbsp; E = k·|Q| / (ε·r²) &nbsp;&nbsp;·&nbsp;&nbsp; F⃗ = q·E⃗<small>Chiều của E: <b>đi ra khỏi Q dương, đi vào Q âm</b>. Điện tích q &gt; 0 bị đẩy cùng chiều E; q &lt; 0 bị đẩy ngược chiều E.</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>E chỉ phụ thuộc điện tích nguồn Q và vị trí, <b>không phụ thuộc q</b>. Thay q bằng điện tích khác thì F thay đổi, nhưng tỉ số F/q vẫn giữ nguyên.</div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>E</b><span>cường độ điện trường</span><span class="si">V/m = N/C</span><span class="cv">Hai cách viết là một: N/C = (J/m)/C = (J/C)/m = V/m</span></div>
+    <div class="ur"><b>Q</b><span>điện tích nguồn</span><span class="si">C</span><span class="cv"></span></div>
+    <div class="ur"><b>q</b><span>điện tích thử</span><span class="si">C</span><span class="cv">phải đủ nhỏ để không làm thay đổi trường của Q</span></div>
+    <div class="uc">Kiểm tra đơn vị: (N·m²/C²)·C / m² = <b>N/C</b> ✓</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>"Không có điện tích thử thì không có E": sai. "Đổi q thì E đổi theo": sai. Xa gấp đôi thì E chỉ còn 1/4 chứ không phải 1/2.</div>
+  <details class="check"><summary>Thử 30 giây: q = +2 nC đặt tại M chịu lực 6·10⁻⁶ N. Thay bằng q' = −6 nC thì E và F tại M bằng bao nhiêu?</summary><p>E = 6·10⁻⁶ / 2·10⁻⁹ = 3000 V/m, không đổi. F' = 6·10⁻⁹ × 3000 = 1,8·10⁻⁵ N, ngược chiều E.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Tách "cái tạo ra trường" khỏi "cái chịu lực" là một bước nhảy lớn: biết E tại một điểm là biết lực lên mọi điện tích đặt ở đó, chỉ cần nhân với q.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p4">CM4 ↗</a> · <a href="chuong3_dien_truong.html#d3">Bài D3 ↗</a></span><label><input type="checkbox" data-step="s4"> Đã hiểu</label></div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5">
+  <div class="step-head"><div class="num">5</div><div><h2>Chồng chất điện trường, điểm có E = 0</h2><div class="src">Bài 17.2 (Bổ sung) · CM5</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Hai chiếc quạt <b>giống hệt nhau</b> đặt đối diện và thổi vào nhau. Đứng ngay chính giữa thì gió hai bên triệt tiêu, em đứng yên không thấy gió. Đó là điểm E = 0.</div>
+  <div class="f">E⃗ = E⃗₁ + E⃗₂ + …<small>Hai điện tích <b>cùng dấu</b>: điểm E = 0 nằm <b>giữa</b> hai điện tích, gần điện tích nhỏ hơn. Hai điện tích <b>trái dấu</b>: điểm E = 0 nằm <b>ngoài</b> đoạn nối, phía điện tích nhỏ hơn. Điều kiện: |q₁|/r₁² = |q₂|/r₂².</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>E</b><span>trường tổng hợp</span><span class="si">V/m</span><span class="cv">Cộng vectơ giống chồng chất lực</span></div>
+    <div class="ur"><b>r₁, r₂</b><span>khoảng cách tới từng điện tích</span><span class="si">m</span><span class="cv">Trong phương trình tỉ lệ r₁/r₂ thì giữ cm cũng được, vì đơn vị triệt tiêu</span></div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Tìm điểm E = 0 nằm giữa hai điện tích trái dấu (ở giữa thì hai trường cùng chiều, không thể triệt tiêu).</div>
+  <details class="check"><summary>Thử 30 giây: q₁ = +1 nC, q₂ = +4 nC cách nhau 30 cm. Điểm E = 0 ở đâu?</summary><p>Nằm giữa hai điện tích: r₂/r₁ = √4 = 2, mà r₁ + r₂ = 30 cm, nên r₁ = 10 cm tính từ q₁.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Bài tìm E = 0 thực chất là bài kéo co cân bằng: điểm đó luôn lệch về phía điện tích yếu hơn, vì phải đứng gần nó mới cân được điện tích mạnh.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p5">CM5 ↗</a> · <a href="chuong3_dien_truong.html#d3">Bài D3 ↗</a></span><label><input type="checkbox" data-step="s5"> Đã hiểu</label></div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6">
+  <div class="step-head"><div class="num">6</div><div><h2>Đường sức điện</h2><div class="src">Bài 17.3 · CM6</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Gió thì vô hình nên ta <b>vẽ mũi tên</b> chỉ hướng gió. Chỗ nào các mũi tên <b>dày</b> là gió mạnh, chỗ thưa là gió yếu. Mũi tên <b>đi ra từ bi "+"</b> và <b>đi vào bi "−"</b>, giống tia nắng toả ra từ mặt trời.</div>
+  <figure>
+    <svg viewBox="0 0 560 150" role="img" aria-label="Đường sức của hai điện tích trái dấu">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>
+      <g fill="none" stroke="var(--red)" stroke-width="1.6" marker-mid="url(#ar)">
+        <path d="M170 75 L280 75 L390 75"/>
+        <path d="M168 65 Q280 10 392 65"/>
+        <path d="M168 85 Q280 140 392 85"/>
+        <path d="M165 58 Q280 -30 395 58"/>
+        <path d="M165 92 Q280 180 395 92"/>
+      </g>
+      <circle cx="150" cy="75" r="20" fill="var(--kid-bg)" stroke="currentColor" stroke-width="2"/>
+      <circle cx="410" cy="75" r="20" fill="var(--blue-bg)" stroke="currentColor" stroke-width="2"/>
+      <g font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="currentColor"><text x="150" y="82">+</text><text x="410" y="82">−</text></g>
+    </svg>
+    <figcaption>Đường sức đi từ + sang −. Gần hai điện tích các đường dày nên E lớn.</figcaption>
+  </figure>
+  <div class="adult"><span class="lab">Người lớn nói</span>Tiếp tuyến tại mỗi điểm của đường sức trùng với phương của E⃗. Các đường sức <b>không cắt nhau</b> (vì tại mỗi điểm E chỉ có một hướng) và <b>không khép kín</b> (vì công của lực điện trên một đường kín bằng 0, xem CM11).</div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>—</b><span>đường sức</span><span class="si">không có đơn vị</span><span class="cv">Là hình vẽ minh hoạ. Mật độ đường sức tỉ lệ với độ lớn E (V/m)</span></div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>"Đường sức là quỹ đạo chuyển động của điện tích": sai. Điện tích thả ra trong trường không đều thường bay lệch khỏi đường sức.</div>
+  <details class="check"><summary>Thử 30 giây: hai điện tích cùng dấu, bằng nhau. Tại trung điểm có đường sức nào đi qua không?</summary><p>Không. E = 0 tại đó, là điểm các đường sức tách ra hai bên.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Một hình đường sức cho em đọc được ba thứ cùng lúc: hướng của lực (tiếp tuyến), độ mạnh (độ dày đường), và dấu của điện tích (đường đi ra hay đi vào).</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p6">CM6 ↗</a></span><label><input type="checkbox" data-step="s6"> Đã hiểu</label></div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7">
+  <div class="step-head"><div class="num">7</div><div><h2>Điện trường đều: E = U/d</h2><div class="src">Bài 18.1 · CM7</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Giữa hai tấm kim loại song song, gió thổi <b>đều tăm tắp</b>: chỗ nào cũng cùng hướng và cùng độ mạnh, giống một con dốc thẳng có độ nghiêng không đổi. Dốc càng cao (U lớn) và càng ngắn (d nhỏ) thì càng dốc (E lớn).</div>
+  <div class="f">E = U / d &nbsp;&nbsp;·&nbsp;&nbsp; F = |q|·E<small>Đường sức là các đường thẳng song song, cách đều, đi từ bản + sang bản −. Hạt bụi lơ lửng cân bằng khi |q|E = mg.</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>U</b><span>hiệu điện thế giữa hai bản</span><span class="si">V</span><span class="cv">1 kV = 10³ V</span></div>
+    <div class="ur"><b>d</b><span>khoảng cách hai bản</span><span class="si">m</span><span class="cv">Đề hay cho cm hoặc mm: 2 cm = 0,02 m</span></div>
+    <div class="ur"><b>E</b><span>cường độ điện trường</span><span class="si">V/m</span><span class="cv">Đọc là "mỗi mét có bao nhiêu vôn"</span></div>
+    <div class="uc">Kiểm tra đơn vị: V/m · C = J/m = <b>N</b> ✓ (tức là F = qE)</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Dùng E = U/d cho điện tích điểm (công thức chỉ đúng với trường đều). d là khoảng cách giữa hai bản, đo vuông góc với bản, không phải khoảng cách giữa hai điểm bất kỳ.</div>
+  <details class="check"><summary>Thử 30 giây: U = 200 V, d = 2 cm. Tính E.</summary><p>E = 200 / 0,02 = 10⁴ V/m.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>E = U/d cho thấy vì sao đơn vị V/m rất tự nhiên: điện trường chính là "độ dốc" của điện thế, tức điện thế giảm bao nhiêu vôn trên mỗi mét.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p7">CM7 ↗</a> · <a href="chuong3_dien_truong.html#d4">Bài D4 ↗</a></span><label><input type="checkbox" data-step="s7"> Đã hiểu</label></div>
+</section>
+
+<!-- 8 -->
+<section class="step" id="s8">
+  <div class="step-head"><div class="num">8</div><div><h2>Điện tích bay vuông góc đường sức: như ném ngang</h2><div class="src">Bài 18.2 · CM8</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Đá một quả bóng bay <b>ngang</b> ra khỏi mép bàn: nó vừa bay ngang đều, vừa bị kéo rơi xuống, nên đường bay cong thành <b>parabol</b>. Electron bay vào giữa hai bản cũng vậy. Chỉ khác là thay vì bị kéo "xuống đất", nó bị kéo <b>về bản trái dấu</b>.</div>
+  <div class="f">a = |q|E / m &nbsp;&nbsp;·&nbsp;&nbsp; y = a·x² / (2v₀²) &nbsp;&nbsp;·&nbsp;&nbsp; tanα = a·L / v₀²<small>Theo phương x: chuyển động đều với v₀. Theo phương y: nhanh dần đều từ nghỉ với gia tốc a. Giống hệt ném ngang, chỉ thay g bằng a.</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>m</b><span>khối lượng hạt</span><span class="si">kg</span><span class="cv">m<sub>e</sub> = 9,1·10⁻³¹ kg · m<sub>p</sub> = 1,67·10⁻²⁷ kg</span></div>
+    <div class="ur"><b>a</b><span>gia tốc</span><span class="si">m/s²</span><span class="cv">C·(V/m)/kg = N/kg = m/s²</span></div>
+    <div class="ur"><b>v₀</b><span>vận tốc ban đầu</span><span class="si">m/s</span><span class="cv"></span></div>
+    <div class="ur"><b>x, y, L</b><span>toạ độ, chiều dài bản</span><span class="si">m</span><span class="cv"></span></div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Cộng thêm trọng lực cho electron (trọng lực của nó cực nhỏ so với lực điện, bỏ qua được). Cho electron lệch về bản âm (nó bị kéo về bản <b>dương</b>).</div>
+  <details class="check"><summary>Thử 30 giây: tăng v₀ lên gấp đôi thì độ lệch y khi ra khỏi bản thay đổi thế nào?</summary><p>y ∝ 1/v₀², nên y giảm còn 1/4.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Bài nào có lực không đổi vuông góc với vận tốc ban đầu cũng là bài ném ngang. Em đã biết giải từ lớp 10, chỉ cần đổi g thành |q|E/m.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p8">CM8 ↗</a> · <a href="chuong3_dien_truong.html#d5">Bài D5 ↗</a></span><label><input type="checkbox" data-step="s8"> Đã hiểu</label></div>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9">
+  <div class="step-head"><div class="num">9</div><div><h2>Tăng tốc hạt qua hiệu điện thế</h2><div class="src">Bài 18.3 · CM9</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Thả viên bi từ đỉnh dốc cao U: <b>độ cao biến thành tốc độ</b>. Bi nặng hay bi nhẹ đều nhận <b>cùng một lượng sức</b> (động năng như nhau), nhưng bi nhẹ thì chạy nhanh hơn nhiều.</div>
+  <div class="f">½mv² = |q|·U &nbsp;&nbsp;⇒&nbsp;&nbsp; v = √(2|q|U / m)<small>Electron qua 5000 V: v ≈ 4,2·10⁷ m/s. Proton qua 5000 V: v ≈ 9,8·10⁵ m/s. Cả hai đều có động năng 8·10⁻¹⁶ J = 5000 eV.</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>W<sub>đ</sub></b><span>động năng</span><span class="si">J</span><span class="cv"><b>1 eV = 1,6·10⁻¹⁹ J</b>: năng lượng electron nhận được khi đi qua 1 V</span></div>
+    <div class="ur"><b>U</b><span>hiệu điện thế tăng tốc</span><span class="si">V</span><span class="cv">Electron qua U vôn thì nhận U eV</span></div>
+    <div class="ur"><b>v</b><span>tốc độ</span><span class="si">m/s</span><span class="cv"></span></div>
+    <div class="uc">Kiểm tra đơn vị: √(C·V/kg) = √(J/kg) = √(m²/s²) = <b>m/s</b> ✓</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>"Hạt nặng hơn có động năng ít hơn": sai, chỉ chạy chậm hơn. Thay eV vào công thức mà quên đổi ra J.</div>
+  <details class="check"><summary>Thử 30 giây: electron tăng tốc qua 100 V. Tính v và động năng theo eV.</summary><p>v = √(2·1,6·10⁻¹⁹·100 / 9,1·10⁻³¹) ≈ 5,9·10⁶ m/s. Động năng = 100 eV.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Năng lượng hạt nhận được chỉ phụ thuộc q và U, không phụ thuộc khối lượng hay khoảng cách. Đó là lý do người ta đo năng lượng hạt bằng eV.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p9">CM9 ↗</a> · <a href="chuong3_dien_truong.html#d5">Bài D5 ↗</a></span><label><input type="checkbox" data-step="s9"> Đã hiểu</label></div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="s10">
+  <div class="step-head"><div class="num">10</div><div><h2>Công của lực điện</h2><div class="src">Bài 19.1 · CM10, CM11</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Từ đỉnh đồi xuống chân đồi, em đi <b>đường thẳng hay đường vòng</b> thì độ cao tụt xuống cũng như nhau. Công của lực điện cũng vậy: <b>chỉ phụ thuộc điểm đầu và điểm cuối</b>. Đi một vòng quay về chỗ cũ thì tổng công bằng 0.</div>
+  <div class="f">A<sub>MN</sub> = q·E·d<sub>MN</sub><small>d<sub>MN</sub> là hình chiếu của đoạn MN lên phương đường sức (có dấu). Chiếu cùng chiều E thì d &gt; 0; vuông góc với E thì A = 0.</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>A</b><span>công của lực điện</span><span class="si">J</span><span class="cv">Có thể âm: lực điện cản trở chuyển động</span></div>
+    <div class="ur"><b>d<sub>MN</sub></b><span>hình chiếu lên đường sức</span><span class="si">m</span><span class="cv">Có dấu, không phải độ dài đoạn MN</span></div>
+    <div class="uc">Kiểm tra đơn vị: C · V/m · m = C·V = <b>J</b> ✓</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Lấy d bằng độ dài MN thay vì hình chiếu. Áp tính chất "không phụ thuộc đường đi" cho lực ma sát hay lực kéo (chỉ đúng với lực điện).</div>
+  <details class="check"><summary>Thử 30 giây: điện tích đi từ M tới N theo ba đường khác nhau trong điện trường đều. Công có khác nhau không?</summary><p>Không. Cả ba đều bằng qE·d<sub>MN</sub>.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Công không phụ thuộc đường đi là "giấy phép" để định nghĩa thế năng. Lực nào không có tính chất này (như ma sát) thì không có thế năng.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p10">CM10 ↗</a> · <a href="chuong3_dien_truong.html#p11">CM11 ↗</a> · <a href="chuong3_dien_truong.html#d6">Bài D6 ↗</a></span><label><input type="checkbox" data-step="s10"> Đã hiểu</label></div>
+</section>
+
+<!-- 11 -->
+<section class="step" id="s11">
+  <div class="step-head"><div class="num">11</div><div><h2>Thế năng điện</h2><div class="src">Bài 19–20.2 · CM12</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Viên bi đặt <b>trên cao</b> thì có sẵn "sức để dành": thả ra là nó lăn xuống. Lăn xuống thì sức để dành giảm, còn lực sinh công. Giống hệt W = mgh, chỉ thay bằng W = qEd.</div>
+  <div class="f">W<sub>M</sub> = q·E·d (trường đều) &nbsp;&nbsp;·&nbsp;&nbsp; W<sub>M</sub> = A<sub>M∞</sub> &nbsp;&nbsp;·&nbsp;&nbsp; A<sub>MN</sub> = W<sub>M</sub> − W<sub>N</sub><small>Công của lực điện bằng <b>độ giảm</b> thế năng. Trong trường đều, d là khoảng cách tới bản âm (mốc thế năng).</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>W</b><span>thế năng điện</span><span class="si">J</span><span class="cv">Có thể âm, tuỳ vào dấu của q và mốc đã chọn</span></div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Viết ngược thành A = W<sub>N</sub> − W<sub>M</sub>. Quên rằng điện tích âm thì "dốc" bị lật ngược: electron đi về phía điện thế cao thì thế năng <b>giảm</b>.</div>
+  <details class="check"><summary>Thử 30 giây: lực điện sinh công 6·10⁻⁴ J khi q đi từ M tới N. Thế năng tăng hay giảm, bao nhiêu?</summary><p>Giảm 6·10⁻⁴ J, vì W<sub>M</sub> − W<sub>N</sub> = A &gt; 0.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Thế năng thuộc về cả hệ (điện tích cùng điện trường), không phải của riêng điện tích. Vì vậy mốc chọn tuỳ ý, và chỉ hiệu thế năng mới có ý nghĩa vật lý.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p12">CM12 ↗</a> · <a href="chuong3_dien_truong.html#d6">Bài D6 ↗</a></span><label><input type="checkbox" data-step="s11"> Đã hiểu</label></div>
+</section>
+
+<!-- 12 -->
+<section class="step" id="s12">
+  <div class="step-head"><div class="num">12</div><div><h2>Điện thế V và hiệu điện thế U</h2><div class="src">Bài 19–20.3 · CM13</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Thế năng phụ thuộc bi to hay nhỏ. <b>Điện thế</b> là "độ cao của chỗ đứng", không phụ thuộc bi. Lấy sức để dành chia cho số "xô" (coulomb) là ra độ cao. Hiệu điện thế U là <b>chênh lệch độ cao</b> giữa hai chỗ.</div>
+  <div class="f">V<sub>M</sub> = W<sub>M</sub>/q &nbsp;&nbsp;·&nbsp;&nbsp; U<sub>MN</sub> = V<sub>M</sub> − V<sub>N</sub> = A<sub>MN</sub>/q = E·d<sub>MN</sub><small>Ví dụ: 10 J/2 C và 100 J/20 C cho <b>cùng</b> điện thế 5 V, dù thế năng khác nhau.</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>V, U</b><span>điện thế, hiệu điện thế</span><span class="si">V (vôn) = J/C</span><span class="cv">1 V là 1 J cho mỗi coulomb</span></div>
+    <div class="ur"><b>W, A</b><span>thế năng, công</span><span class="si">J</span><span class="cv">W = qV, A = qU</span></div>
+    <div class="uc">Phân biệt: <b>V</b> in nghiêng là đại lượng điện thế; <b>V</b> đứng là đơn vị vôn.</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>"Điện thế phụ thuộc dấu của q": sai (PDF viết dễ gây hiểu nhầm). V chỉ phụ thuộc vị trí. Đổi dấu q thì W đổi dấu, nhưng V giữ nguyên.</div>
+  <details class="check"><summary>Thử 30 giây: electron đi từ chỗ V = 0 tới chỗ V = +100 V. Thế năng thay đổi thế nào?</summary><p>ΔW = qΔV = −1,6·10⁻¹⁹ × 100 = −1,6·10⁻¹⁷ J, tức là giảm. Phần giảm đó thành động năng (100 eV).</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Điện thế giống "bản đồ độ cao" của điện trường. Có bản đồ rồi thì công cho mọi điện tích chỉ là A = qU, không cần biết đường đi.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p13">CM13 ↗</a> · <a href="chuong3_dien_truong.html#d6">Bài D6 ↗</a></span><label><input type="checkbox" data-step="s12"> Đã hiểu</label></div>
+</section>
+
+<!-- 13 -->
+<section class="step" id="s13">
+  <div class="step-head"><div class="num">13</div><div><h2>Tụ điện và điện dung C</h2><div class="src">Bài 21.1 · CM14</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Tụ điện là một <b>cái xô chứa bi</b>. C cho biết xô to hay nhỏ: <b>mỗi vôn em "ấn" vào thì xô chứa được bao nhiêu coulomb</b>. Xô to (C lớn) thì ấn nhẹ cũng chứa được nhiều. Ấn quá mạnh (vượt mức hiệu điện thế ghi trên vỏ) thì xô thủng.</div>
+  <div class="f">C = Q / U &nbsp;&nbsp;·&nbsp;&nbsp; tụ phẳng: C = ε₀·ε·S / d<small>Q là điện tích của bản dương. Bản to hơn (S lớn), hai bản gần nhau hơn (d nhỏ), hoặc chèn điện môi (ε lớn) đều làm C tăng.</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>C</b><span>điện dung</span><span class="si">F (fara) = C/V</span><span class="cv">1 mF = 10⁻³ F · <b>1 μF = 10⁻⁶ F</b> · 1 nF = 10⁻⁹ F · 1 pF = 10⁻¹² F</span></div>
+    <div class="ur"><b>S</b><span>diện tích một bản</span><span class="si">m²</span><span class="cv">1 cm² = 10⁻⁴ m² (không phải 10⁻²)</span></div>
+    <div class="ur"><b>d</b><span>khoảng cách hai bản</span><span class="si">m</span><span class="cv"></span></div>
+    <div class="uc">Kiểm tra đơn vị: C²/(N·m²) · m²/m = C²/(N·m) = C²/J = <b>C/V = F</b> ✓</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>"C = Q/U nên tăng U thì C giảm": sai. C là đặc trưng của tụ, tăng U thì Q tăng theo. Đổi 1 cm² thành 10⁻² m².</div>
+  <details class="check"><summary>Thử 30 giây: tụ 2 μF nối vào nguồn 12 V. Q bằng bao nhiêu? Tăng d lên gấp đôi thì C thay đổi thế nào?</summary><p>Q = 2·10⁻⁶ × 12 = 24 μC. C ∝ 1/d nên C giảm còn 1 μF.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>C = ε₀εS/d cho thấy C chỉ do hình dạng và vật liệu quyết định. Q và U chỉ cho biết xô "đang chứa bao nhiêu", không phải "xô to bao nhiêu".</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p14">CM14 ↗</a> · <a href="chuong3_dien_truong.html#d7">Bài D7 ↗</a></span><label><input type="checkbox" data-step="s13"> Đã hiểu</label></div>
+</section>
+
+<!-- 14 -->
+<section class="step" id="s14">
+  <div class="step-head"><div class="num">14</div><div><h2>Ghép tụ điện</h2><div class="src">Bài 21.2 · CM15</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span><b>Song song</b> là đặt nhiều xô cạnh nhau, giống như có một xô to hơn: C cộng lại. <b>Nối tiếp</b> là chồng các xô lên nhau, giống như làm hai bản xa nhau hơn: C nhỏ đi. Tụ ghép <b>ngược</b> với điện trở ở Chương 4.</div>
+  <div class="tbl"><table>
+    <tr><th></th><th>Song song</th><th>Nối tiếp</th></tr>
+    <tr><td>Đại lượng chung</td><td>U</td><td>Q</td></tr>
+    <tr><td>Đại lượng cộng lại</td><td>Q = Q₁ + Q₂</td><td>U = U₁ + U₂</td></tr>
+    <tr><td>C tương đương</td><td>C₁ + C₂</td><td>C₁C₂/(C₁ + C₂)</td></tr>
+    <tr><td>So với điện trở</td><td>giống R nối tiếp</td><td>giống R song song</td></tr>
+  </table></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>C<sub>b</sub></b><span>điện dung bộ tụ</span><span class="si">F</span><span class="cv">Nếu mọi tụ cùng tính bằng μF thì cứ cộng bằng μF, không cần đổi</span></div>
+    <div class="ur"><b>Q</b><span>điện tích</span><span class="si">C</span><span class="cv">μF × V = μC</span></div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Dùng công thức ghép điện trở cho tụ. Nối tiếp: quên rằng mỗi tụ có <b>cùng Q</b>, nên tụ có C nhỏ lại chịu U lớn.</div>
+  <details class="check"><summary>Thử 30 giây: tụ 2 μF và 3 μF. C<sub>b</sub> khi mắc song song và khi mắc nối tiếp?</summary><p>Song song: 5 μF. Nối tiếp: 6/5 = 1,2 μF.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Tụ ghép ngược với điện trở vì tụ "chứa" còn điện trở "cản": đặt thêm xô cạnh nhau thì chứa nhiều hơn, đặt thêm ống cạnh nhau thì cản ít hơn.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p15">CM15 ↗</a> · <a href="chuong3_dien_truong.html#d7">Bài D7 ↗</a></span><label><input type="checkbox" data-step="s14"> Đã hiểu</label></div>
+</section>
+
+<!-- 15 -->
+<section class="step" id="s15">
+  <div class="step-head"><div class="num">15</div><div><h2>Năng lượng của tụ điện</h2><div class="src">Bài 21.3 · CM16</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Đổ bi vào xô: lúc đầu xô trống nên đổ dễ, càng đầy thì càng phải ấn mạnh. Tính trung bình, em chỉ ấn bằng <b>một nửa</b> sức lúc cuối, nên năng lượng cất được là ½·Q·U.</div>
+  <div class="f">W = ½·Q·U = ½·C·U² = Q² / (2C)<small><b>Vẫn nối nguồn</b> thì U giữ nguyên, nên dùng ½CU². <b>Đã ngắt nguồn</b> thì Q giữ nguyên, nên dùng Q²/2C.</small></div>
+  <div class="u"><span class="lab">Đơn vị</span>
+    <div class="ur"><b>W</b><span>năng lượng tụ</span><span class="si">J</span><span class="cv">μF × V² = μJ; 1 mJ = 10⁻³ J</span></div>
+    <div class="uc">Kiểm tra đơn vị: F·V² = (C/V)·V² = C·V = <b>J</b> ✓</div>
+  </div>
+  <div class="trap"><span class="lab">Bẫy</span>Viết bảo toàn năng lượng khi nối hai tụ có U khác nhau. Thực ra chỉ có <b>điện tích</b> được bảo toàn; một phần năng lượng mất đi dưới dạng nhiệt và bức xạ.</div>
+  <details class="check"><summary>Thử 30 giây: tụ 4 μF nạp tới 100 V. W bằng bao nhiêu? Nếu Q tăng gấp đôi thì W thay đổi thế nào?</summary><p>W = ½·4·10⁻⁶·10⁴ = 0,02 J. W = Q²/2C nên W tăng 4 lần, thành 0,08 J.</p></details>
+  <div class="ins"><span class="lab">💡 Insight</span>Năng lượng thật ra được cất trong điện trường giữa hai bản, không nằm trên các bản. Đây là cầu nối sang Chương 4, nơi năng lượng điện chạy qua mạch.</div>
+  <div class="foot"><span><a href="chuong3_dien_truong.html#p16">CM16 ↗</a> · <a href="chuong3_dien_truong.html#d7">Bài D7 ↗</a></span><label><input type="checkbox" data-step="s15"> Đã hiểu</label></div>
+</section>
+
+<!-- units -->
+<section class="step" id="units">
+  <div class="step-head"><div class="num">U</div><div><h2>Bảng đơn vị cả chương</h2><div class="src">Đổi hết ra SI trước khi thay số</div></div></div>
+  <div class="tbl"><table>
+    <tr><th>Ký hiệu</th><th>Đại lượng</th><th>Đơn vị SI</th><th>Viết theo đơn vị cơ bản</th></tr>
+    <tr><td>q, Q</td><td>điện tích</td><td>C</td><td>A·s</td></tr>
+    <tr><td>F</td><td>lực</td><td>N</td><td>kg·m/s²</td></tr>
+    <tr><td>k</td><td>hằng số Coulomb</td><td>N·m²/C²</td><td>9·10⁹</td></tr>
+    <tr><td>ε₀</td><td>hằng số điện</td><td>C²/(N·m²) = F/m</td><td>8,85·10⁻¹²</td></tr>
+    <tr><td>ε</td><td>hằng số điện môi</td><td>không có đơn vị</td><td>≥ 1</td></tr>
+    <tr><td>E</td><td>cường độ điện trường</td><td>V/m = N/C</td><td></td></tr>
+    <tr><td>A, W</td><td>công, thế năng, năng lượng</td><td>J</td><td>N·m = C·V</td></tr>
+    <tr><td>V, U</td><td>điện thế, hiệu điện thế</td><td>V</td><td>J/C</td></tr>
+    <tr><td>C</td><td>điện dung</td><td>F</td><td>C/V</td></tr>
+    <tr><td>W<sub>đ</sub></td><td>động năng hạt</td><td>J hoặc eV</td><td>1 eV = 1,6·10⁻¹⁹ J</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Tiền tố</th><th>Giá trị</th><th>Gặp ở</th></tr>
+    <tr><td>k (kilo)</td><td>10³</td><td>kV</td></tr>
+    <tr><td>m (mili)</td><td>10⁻³</td><td>mm, mJ, mF</td></tr>
+    <tr><td>μ (micro)</td><td>10⁻⁶</td><td>μC, μF</td></tr>
+    <tr><td>n (nano)</td><td>10⁻⁹</td><td>nC, nF</td></tr>
+    <tr><td>p (pico)</td><td>10⁻¹²</td><td>pF</td></tr>
+  </table></div>
+  <div class="trap"><span class="lab">Ba lỗi đơn vị hay gặp nhất</span>(1) Đổi cm ra m <b>trước</b> rồi mới bình phương: 1 cm² = 10⁻⁴ m². (2) Quên tiền tố của điện tích: 5 nC = 5·10⁻⁹ C. (3) Nhầm chữ C: <i>C</i> nghiêng là điện dung, C đứng là đơn vị coulomb.</div>
+  <div class="ins"><span class="lab">💡 Insight</span>Kiểm tra đơn vị là cách tự chấm bài nhanh nhất: đáp số không ra đúng đơn vị của đại lượng cần tìm thì chắc chắn công thức đã sai ở đâu đó.</div>
+  <div class="foot"><a href="chuong3_dien_truong.html#cheat">Bảng công thức đầy đủ ↗</a><label><input type="checkbox" data-step="units"> Đã thuộc</label></div>
+</section>
+
+<!-- recap -->
+<section class="step" id="recap">
+  <div class="step-head"><div class="num">✓</div><div><h2>Tổng kết 1 trang trước khi đi ngủ</h2><div class="src">Đọc lại bảng này, rồi làm mỗi dạng D1–D7 một bài</div></div></div>
+  <div class="tbl"><table>
+    <tr><th>Câu chuyện</th><th>Điện</th><th>Công thức phải thuộc</th><th>Đơn vị</th></tr>
+    <tr><td>Hai bi nam châm</td><td>F</td><td>F = k|q₁q₂|/(εr²)</td><td>N</td></tr>
+    <tr><td>Cơn gió vô hình</td><td>E</td><td>E = F/q = k|Q|/(εr²)</td><td>V/m</td></tr>
+    <tr><td>Con dốc đều</td><td>trường đều</td><td>E = U/d</td><td>V/m</td></tr>
+    <tr><td>Bóng ném ngang</td><td>parabol</td><td>a = |q|E/m; y = ax²/(2v₀²)</td><td>m/s², m</td></tr>
+    <tr><td>Độ cao thành tốc độ</td><td>tăng tốc</td><td>½mv² = |q|U</td><td>J, eV</td></tr>
+    <tr><td>Đi đường nào cũng vậy</td><td>A</td><td>A = qEd = qU</td><td>J</td></tr>
+    <tr><td>Sức để dành</td><td>W</td><td>A<sub>MN</sub> = W<sub>M</sub> − W<sub>N</sub></td><td>J</td></tr>
+    <tr><td>Độ cao chỗ đứng</td><td>V, U</td><td>V = W/q; U = A/q</td><td>V</td></tr>
+    <tr><td>Cái xô</td><td>C</td><td>C = Q/U = ε₀εS/d</td><td>F</td></tr>
+    <tr><td>Xô cạnh nhau / chồng nhau</td><td>ghép</td><td>song song ΣC; nối tiếp 1/C = Σ1/C<sub>i</sub></td><td>F</td></tr>
+    <tr><td>Sức cất trong xô</td><td>W tụ</td><td>½CU² = Q²/2C</td><td>J</td></tr>
+  </table></div>
+  <div class="kid"><span class="lab">Tự nói lại</span>Gấp trang lại, rồi kể bằng lời của em: "Thả một electron vào giữa hai bản tụ đang nối nguồn thì chuyện gì xảy ra?" Kể đủ các chữ F, E, U, A, W, V và nói đúng đơn vị của từng đại lượng thì em đã hiểu chương này. Sau đó em sang <a href="chuong4_study_guide.html">Study guide Chương 4</a>.</div>
+  <div class="ins"><span class="lab">💡 Insight</span>Cả chương xoay quanh hai cặp song sinh: lực F ↔ trường E và thế năng W ↔ điện thế V. Trong mỗi cặp, chia cho q là đi từ cái trước sang cái sau. Nắm được phép "chia cho q" là nắm được cả chương.</div>
+  <div class="foot"><a href="chuong3_dien_truong.html#cheat">Bảng công thức ↗</a><a href="chuong3_dien_truong.html#bt">49 bài luyện ↗</a></div>
+</section>
+
+<footer>Study guide rút gọn từ <a href="chuong3_dien_truong.html">chuong3_dien_truong.html</a> (dựa trên <code>tai_lieu_pdf/chuong3_4.pdf</code>, tr.1–12). Bước 5 và các công thức C = ε₀εS/d, quỹ đạo parabol là phần Bổ sung ngoài PDF. Tiến độ "Đã hiểu" chỉ lưu trên trình duyệt này.</footer>
+</div>
+
+<script>
+(function(){
+  var KEY="c3-guide-done", done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){done={};}
+  var boxes=document.querySelectorAll('input[data-step]');
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){
+      var id=b.getAttribute("data-step"), on=!!done[id];
+      b.checked=on; if(on)n++;
+      var a=document.querySelector('nav.steps a[href="#'+id+'"]');
+      if(a)a.classList.toggle("done",on);
+    });
+    document.getElementById("pcount").textContent=n;
+    document.getElementById("pbar").style.width=(n/boxes.length*100)+"%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change",function(){
+      done[b.getAttribute("data-step")]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+      paint();
+    });
+  });
+  paint();
+  var root=document.documentElement, btn=document.getElementById("theme");
+  try{var t=localStorage.getItem("c4-theme"); if(t)root.setAttribute("data-theme",t);}catch(e){}
+  btn.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    var nx=cur==="dark"?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("c4-theme",nx);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
