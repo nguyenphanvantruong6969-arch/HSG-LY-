@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 4 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#FBF6E9; --paper:#fffdf6; --ink:#111111; --mute:#5c5446; --line:#d9cfb8;
+  --blue:#1f4e79; --blue-bg:#e6edf3;
+  --kid:#7a4b00; --kid-bg:#fff1d1;
+  --green:#2f6b3a; --green-bg:#e5f0e3;
+  --red:#9b2c2c; --red-bg:#f7e3df;
+  --chip:#f3eee0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1814; --paper:#23201b; --ink:#f1ece0; --mute:#b5ab98; --line:#3d382f;
+    --blue:#8db8e0; --blue-bg:#1e2a36;
+    --kid:#f3c66b; --kid-bg:#33291a;
+    --green:#8fcf98; --green-bg:#1d2b1f;
+    --red:#f0a097; --red-bg:#341f1d;
+    --chip:#2c2822;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1814; --paper:#23201b; --ink:#f1ece0; --mute:#b5ab98; --line:#3d382f;
+  --blue:#8db8e0; --blue-bg:#1e2a36;
+  --kid:#f3c66b; --kid-bg:#33291a;
+  --green:#8fcf98; --green-bg:#1d2b1f;
+  --red:#f0a097; --red-bg:#341f1d;
+  --chip:#2c2822;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Serif",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3,.sans{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:22px;line-height:1.3;margin:0}
+h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
+a{color:var(--blue)}
+.lede{color:var(--mute);margin:0 0 20px}
+.kicker{font-family:"Be Vietnam Pro",sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:24px}
+
+/* sticky step nav */
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.steps a{flex:0 0 auto;font:600 13px/1 "Be Vietnam Pro",sans-serif;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--paper)}
+nav.steps a.done{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+#theme{flex:0 0 auto;margin-left:auto;font:600 13px/1 "Be Vietnam Pro",sans-serif;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--paper);color:var(--ink);cursor:pointer}
+
+/* cast of characters */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0 8px}
+.cast div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.45}
+.cast b{display:block;font-family:"Be Vietnam Pro",sans-serif}
+.cast .sym{font-family:"Be Vietnam Pro",sans-serif;color:var(--blue);font-weight:700}
+
+/* step card */
+section.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:22px 0}
+.step-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.num{flex:0 0 auto;width:36px;height:36px;border-radius:999px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 16px "Be Vietnam Pro",sans-serif}
+.src{font:500 12px "Be Vietnam Pro",sans-serif;color:var(--mute);margin-top:2px}
+.kid{background:var(--kid-bg);border-left:4px solid var(--kid);border-radius:8px;padding:10px 14px;margin:12px 0}
+.kid .lab,.adult .lab,.trap .lab{font:700 12px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.kid .lab{color:var(--kid)}
+.adult{border-left:4px solid var(--blue);padding:4px 14px;margin:12px 0}
+.adult .lab{color:var(--blue)}
+.f{font-family:"Be Vietnam Pro",sans-serif;background:var(--blue-bg);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;overflow-x:auto;white-space:nowrap}
+.f small{display:block;white-space:normal;font-size:14px;color:var(--mute);font-weight:500;margin-top:4px}
+.trap{background:var(--red-bg);border-radius:8px;padding:10px 14px;margin:12px 0}
+.trap .lab{color:var(--red)}
+details.check{background:var(--green-bg);border-radius:8px;padding:10px 14px;margin:12px 0}
+details.check summary{cursor:pointer;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--green)}
+details.check p{margin:8px 0 2px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);margin-top:14px;padding-top:10px;font:500 14px "Be Vietnam Pro",sans-serif}
+.foot label{cursor:pointer;display:flex;gap:6px;align-items:center}
+.foot input{width:18px;height:18px;accent-color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:"Be Vietnam Pro",sans-serif;background:var(--chip)}
+.tbl{overflow-x:auto}
+figure{margin:14px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);text-align:center}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 14px "Be Vietnam Pro",sans-serif;margin:10px 0}
+.chain span{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.chain i{font-style:normal;color:var(--mute)}
+.progress{font:600 14px "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.bar{height:8px;background:var(--chip);border-radius:999px;overflow:hidden;margin:6px 0 0}
+.bar div{height:100%;width:0;background:var(--green);transition:width .3s}
+sub,sup{font-size:.72em}
+footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-size:14px;color:var(--mute)}
+@media (max-width:520px){body{font-size:16px}section.step{padding:14px 14px 10px}.f{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker">Chương 4 · Dòng điện, mạch điện · Study guide</p>
+<h1>Hiểu Chương 4 theo đúng thứ tự, kể như cho bé 5 tuổi</h1>
+<p class="lede">Đi theo đúng thứ tự của <a href="chuong4_dong_dien.html">file Chương 4 đầy đủ</a>, gồm 12 bước. Mỗi bước có bốn phần: một câu chuyện cho bé 5 tuổi, câu nói chính xác của "người lớn", công thức, cái bẫy hay gặp, và một câu tự kiểm tra trong 30 giây. Khi cần chứng minh hay bài luyện, bấm vào link CM/D để sang file đầy đủ.</p>
+
+<nav class="steps" aria-label="Các bước">
+  <a href="#s0">0 Nhân vật</a><a href="#s1">1 Truyện</a><a href="#s2">2 Dòng điện</a><a href="#s3">3 I</a><a href="#s4">4 Trôi</a><a href="#s5">5 R</a><a href="#s6">6 Ôm</a><a href="#s7">7 Ghép</a><a href="#s8">8 Nguồn</a><a href="#s9">9 Toàn mạch</a><a href="#s10">10 P</a><a href="#s11">11 H</a><a href="#s12">12 P<sub>max</sub></a><a href="#s13">13 Tụ</a><a href="#recap">Tổng kết</a>
+  <button id="theme" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
+</nav>
+
+<div class="progress" style="margin-top:16px">Tiến độ: <span id="pcount">0</span>/14 bước <div class="bar"><div id="pbar"></div></div></div>
+
+<!-- 0 -->
+<section class="step" id="s0">
+  <div class="step-head"><div class="num">0</div><div><h2>Gặp dàn nhân vật: công viên nước</h2><div class="src">Cả chương chỉ dùng một câu chuyện này</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Mạch điện giống một <b>công viên nước khép kín</b>. Máy bơm đưa nước lên đỉnh cầu trượt. Nước trượt xuống qua các ống, làm quay bánh xe, rồi quay về máy bơm. Không giọt nước nào mất đi, chỉ có <b>sức</b> của nước được dùng.</div>
+  <div class="cast">
+    <div><b>Giọt nước</b><span class="sym">q</span> = điện tích (electron)</div>
+    <div><b>Dòng nước chảy</b><span class="sym">I</span> = cường độ dòng điện</div>
+    <div><b>Độ cao cầu trượt</b><span class="sym">U</span> = hiệu điện thế</div>
+    <div><b>Ống hẹp, sần sùi</b><span class="sym">R</span> = điện trở</div>
+    <div><b>Máy bơm</b><span class="sym">ε</span> = nguồn, sức bơm là suất điện động</div>
+    <div><b>Ma sát trong máy bơm</b><span class="sym">r</span> = điện trở trong</div>
+    <div><b>Tốc độ dùng sức nước</b><span class="sym">P</span> = công suất</div>
+    <div><b>Phần sức tới được bánh xe</b><span class="sym">H</span> = hiệu suất</div>
+  </div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Điện trường trong vật dẫn làm hạt tải trôi có hướng (<b>I</b>). Vật dẫn cản lại (<b>R</b>). Nguồn duy trì dòng bằng lực lạ (<b>ε, r</b>). Năng lượng điện chuyển thành nhiệt, ánh sáng, cơ năng (<b>W, P, H</b>).</div>
+  <div class="chain"><span>B22 · I</span><i>→</i><span>B23 · R, Ôm</span><i>→</i><span>B24 · ε, r</span><i>→</i><span>B25 · W, P, H</span></div>
+  <div class="foot"><a href="chuong4_dong_dien.html#map">Bản đồ chương ↗</a><label><input type="checkbox" data-step="s0"> Đã hiểu</label></div>
+</section>
+
+<!-- 1 -->
+<section class="step" id="s1">
+  <div class="step-head"><div class="num">1</div><div><h2>Mở đầu: truyện 3 bóng đèn song song</h2><div class="src">PDF tr.13 · dùng lại ở bước 7</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Một bể nước trên cao có <b>1 vòi</b>. Mở thêm vòi thứ 2, thứ 3 ở cùng độ cao. Vòi nào cũng phun mạnh như nhau, vì cùng độ cao. Nhưng bể thì <b>cạn nhanh gấp 3</b>, vì có 3 dòng nước cùng chảy ra.</div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Bóng mắc song song đều chịu cùng U = 12 V nên sáng như nhau. Mỗi nhánh mới là một đường dẫn mới, nên R<sub>tđ</sub> giảm còn R/3 và dòng ắc quy tăng gấp 3. Ắc quy hết điện nhanh gấp 3 lần.</div>
+  <div class="tbl"><table>
+    <tr><th>Số bóng (24 Ω)</th><th>I mỗi bóng</th><th>I ắc quy</th><th>R<sub>tđ</sub></th><th>Dùng được (45 Ah)</th></tr>
+    <tr><td>1</td><td>0,5 A</td><td>0,5 A</td><td>24 Ω</td><td>90 h</td></tr>
+    <tr><td>2</td><td>0,5 A</td><td>1 A</td><td>12 Ω</td><td>45 h</td></tr>
+    <tr><td>3</td><td>0,5 A</td><td>1,5 A</td><td>8 Ω</td><td>30 h</td></tr>
+  </table></div>
+  <div class="trap"><span class="lab">Bẫy</span>Câu "sáng như nhau" chỉ đúng khi ắc quy gần như không có điện trở trong (r ≪ R<sub>tđ</sub>). Nếu r đáng kể, mắc thêm bóng thì U giảm và các bóng mờ đi (bước 9).</div>
+  <details class="check"><summary>Thử 30 giây: ắc quy "biết" phải cấp dòng gấp 3 bằng cách nào?</summary><p>Nó không cần "biết" gì cả. Mỗi nhánh nối thẳng vào hai cực, cùng 12 V đẩy dòng qua từng nhánh một cách độc lập. Tới chỗ nút, các dòng tự cộng lại với nhau.</p></details>
+  <div class="foot"><a href="chuong4_dong_dien.html#comic">Truyện tranh ↗</a><label><input type="checkbox" data-step="s1"> Đã hiểu</label></div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2">
+  <div class="step-head"><div class="num">2</div><div><h2>Dòng điện là gì?</h2><div class="src">Bài 22.1 · PDF tr.14</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Giờ ra chơi, các bạn chạy lung tung khắp sân. Như vậy <b>chưa phải là "dòng"</b>. Khi trống đánh, cả lớp cùng đi về một cửa, lúc đó mới có <b>dòng người</b>. Electron trong dây kim loại cũng vậy: bình thường chạy loạn xạ, nối vào pin thì mới cùng trôi về một hướng.</div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Dòng điện là dòng dịch chuyển <b>có hướng</b> của các điện tích. <b>Chiều quy ước</b> là chiều đi của điện tích dương, tức là <b>ngược</b> chiều đi của electron. Trong kim loại, hạt tải điện là electron tự do.</div>
+  <div class="trap"><span class="lab">Bẫy</span>"Dòng điện là dòng electron nên chiều dòng điện là chiều electron": sai, chiều dòng điện ngược chiều electron.</div>
+  <details class="check"><summary>Thử 30 giây: electron trong dây đi từ trái sang phải. Dòng điện có chiều nào?</summary><p>Từ phải sang trái.</p></details>
+  <div class="foot"><a href="chuong4_dong_dien.html#s22">Bài 22 ↗</a><label><input type="checkbox" data-step="s2"> Đã hiểu</label></div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3">
+  <div class="step-head"><div class="num">3</div><div><h2>Cường độ dòng điện I</h2><div class="src">Bài 22.2 · CM1</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Đứng ở cổng trường và <b>đếm</b> xem mỗi giây có bao nhiêu bạn đi qua. Càng nhiều bạn qua mỗi giây thì dòng người càng "mạnh". Cường độ dòng điện là số coulomb đi qua mặt cắt của dây trong mỗi giây.</div>
+  <div class="f">I = Δq / Δt &nbsp;&nbsp;·&nbsp;&nbsp; q = I·t &nbsp;&nbsp;·&nbsp;&nbsp; N = I·t / e<small>1 A = 1 C/s ≈ 6,25·10<sup>18</sup> electron mỗi giây. 1 mAh = 3,6 C; 1 Ah = 3600 C.</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>I = Δq/Δt là một <b>định nghĩa</b>, không phải điều cần chứng minh. Điện tích bị lượng tử hoá (không có "nửa electron") nên Δq = N·e. Khi I thay đổi theo thời gian, q bằng <b>diện tích dưới đồ thị I–t</b>.</div>
+  <div class="trap"><span class="lab">Bẫy</span>Quên đổi phút ra giây, hoặc mAh ra C. Dùng q = I·t khi I thay đổi theo thời gian (phải lấy diện tích dưới đồ thị).</div>
+  <details class="check"><summary>Thử 30 giây: pin dự phòng 10 000 mAh chứa bao nhiêu coulomb?</summary><p>10 Ah × 3600 = 36 000 C.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p1">CM1 ↗</a> · <a href="chuong4_dong_dien.html#d1">Bài D1 ↗</a></span><label><input type="checkbox" data-step="s3"> Đã hiểu</label></div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4">
+  <div class="step-head"><div class="num">4</div><div><h2>Tốc độ trôi: electron đi chậm hơn ốc sên</h2><div class="src">Bài 22.3 · CM2, CM3</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Một cái ống <b>đã đầy sẵn bi</b>. Em nhét thêm 1 viên vào đầu này thì ngay lập tức 1 viên rơi ra ở đầu kia, dù mỗi viên bi chỉ nhích một chút xíu. Electron trôi rất chậm (khoảng 0,1 mm/s), nhưng bật công tắc là đèn sáng ngay, vì "cú đẩy" (điện trường) lan đi gần bằng tốc độ ánh sáng.</div>
+  <figure>
+    <svg viewBox="0 0 560 120" role="img" aria-label="Hình trụ đáy S, cao v·Δt chứa các electron">
+      <rect x="80" y="30" width="400" height="60" rx="30" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="250" y="30" width="110" height="60" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="2"/>
+      <g fill="var(--red)"><circle cx="120" cy="50" r="5"/><circle cx="170" cy="72" r="5"/><circle cx="215" cy="48" r="5"/><circle cx="275" cy="66" r="5"/><circle cx="310" cy="46" r="5"/><circle cx="340" cy="74" r="5"/><circle cx="400" cy="55" r="5"/><circle cx="445" cy="70" r="5"/></g>
+      <text x="305" y="110" text-anchor="middle" font-size="14" fill="var(--blue)" font-family="Be Vietnam Pro, sans-serif" font-weight="700">h = v·Δt</text>
+      <text x="305" y="22" text-anchor="middle" font-size="13" fill="currentColor" font-family="Be Vietnam Pro, sans-serif">mọi hạt trong khúc này kịp đi qua mặt S trong Δt</text>
+      <text x="40" y="65" text-anchor="middle" font-size="16" fill="currentColor" font-family="Be Vietnam Pro, sans-serif" font-weight="700">S</text>
+    </svg>
+    <figcaption>Đếm số hạt nằm trong một khúc dây dài v·Δt, ra được I = S·n·v·e.</figcaption>
+  </figure>
+  <div class="f">I = S·n·v·e &nbsp;&nbsp;⇔&nbsp;&nbsp; v = I / (S·n·e)<small>S (m²), n là số electron tự do trong mỗi m³ (đồng ≈ 8,5·10<sup>28</sup>), v (m/s). Dung dịch: I = (|q<sub>+</sub>|n<sub>+</sub>v<sub>+</sub> + |q<sub>−</sub>|n<sub>−</sub>v<sub>−</sub>)·S, hai loại ion cộng dòng với nhau.</small></div>
+  <div class="trap"><span class="lab">Bẫy</span>"Electron chạy với tốc độ ánh sáng": sai, đó là tốc độ lan của tín hiệu. Đề cho đường kính thì phải dùng S = πd²/4, không phải πd². Trong dung dịch, ion dương và ion âm trôi ngược chiều nhau nhưng dòng của chúng <b>cộng</b> lại chứ không triệt tiêu.</div>
+  <details class="check"><summary>Thử 30 giây: hai dây đồng nối tiếp, đường kính dây A gấp đôi dây B. Electron ở dây nào trôi nhanh hơn, nhanh hơn mấy lần?</summary><p>Dây B. Cùng I, cùng n, mà S<sub>A</sub> = 4S<sub>B</sub>, nên v<sub>B</sub> = 4v<sub>A</sub>. Chỗ ống hẹp thì nước phải chảy nhanh hơn.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p2">CM2 ↗</a> · <a href="chuong4_dong_dien.html#p3">CM3 ↗</a> · <a href="chuong4_dong_dien.html#d2">Bài D2 ↗</a></span><label><input type="checkbox" data-step="s4"> Đã hiểu</label></div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5">
+  <div class="step-head"><div class="num">5</div><div><h2>Điện trở R: cái gì cản electron?</h2><div class="src">Bài 23.1 · CM4, CM5</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Electron phải len qua một sân đầy người (các ion của mạng tinh thể). <b>Hành lang dài</b> thì đi lâu hơn (ℓ lớn, R lớn). <b>Hành lang rộng</b> thì đi dễ (S lớn, R nhỏ). Trời nóng, mọi người <b>nhảy nhót</b> loạn xạ nên va chạm nhiều hơn, R của kim loại tăng.</div>
+  <div class="f">R = ρ·ℓ / S &nbsp;&nbsp;·&nbsp;&nbsp; ρ = ρ<sub>0</sub>[1 + α(t − t<sub>0</sub>)]<small>ρ (Ω·m) chỉ phụ thuộc vật liệu và nhiệt độ. Đồng 1,7·10<sup>−8</sup>, nicrom 1,1·10<sup>−6</sup> Ω·m.</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Nối tiếp k đoạn giống nhau cho R tăng k lần, nên R ∝ ℓ. Đặt song song k dây giống nhau cho R giảm k lần, nên R ∝ 1/S. Gộp hai ý lại được R = ρℓ/S. Kim loại: nhiệt độ tăng thì R tăng. Thermistor NTC (bán dẫn): nhiệt độ tăng thì số hạt tải n tăng vọt, nên R <b>giảm</b>.</div>
+  <div class="tbl"><table>
+    <tr><th>Biến đổi dây (thể tích không đổi)</th><th>R mới</th></tr>
+    <tr><td>Kéo dài k lần (dây vừa dài ra vừa mảnh đi)</td><td>k²·R</td></tr>
+    <tr><td>Đường kính giảm m lần</td><td>m⁴·R</td></tr>
+    <tr><td>Gập đôi (chập hai nửa song song)</td><td>R/4</td></tr>
+  </table></div>
+  <div class="trap"><span class="lab">Bẫy</span>"Kéo dài gấp đôi thì R gấp đôi": sai, R gấp 4. Đơn vị của ρ là Ω·m, không phải Ω/m. Bóng đèn đo lúc nguội có R nhỏ hơn nhiều so với lúc đang sáng.</div>
+  <details class="check"><summary>Thử 30 giây: dây 10 Ω bị kéo dãn đều cho dài gấp 3. R mới bằng bao nhiêu?</summary><p>3² × 10 = 90 Ω.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p4">CM4 ↗</a> · <a href="chuong4_dong_dien.html#p5">CM5 ↗</a> · <a href="chuong4_dong_dien.html#d3">Bài D3 ↗</a></span><label><input type="checkbox" data-step="s5"> Đã hiểu</label></div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6">
+  <div class="step-head"><div class="num">6</div><div><h2>Định luật Ôm I = U/R</h2><div class="src">Bài 23.2 · CM6</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Cầu trượt <b>càng cao</b> (U lớn) thì nước chảy càng mạnh. Ống <b>càng hẹp</b> (R lớn) thì nước chảy càng yếu. Vậy dòng chảy = độ cao ÷ độ hẹp.</div>
+  <div class="f">I = U / R &nbsp;&nbsp;⇔&nbsp;&nbsp; U = I·R &nbsp;&nbsp;⇔&nbsp;&nbsp; R = U / I<small>Mẹo "Uống It Rượu": U = I·R. 1 Ω = 1 V/A.</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Đây là định luật <b>thực nghiệm</b> (Ohm đo năm 1827). Công thức R = U/I là định nghĩa, luôn dùng được. Nội dung của định luật là: với kim loại ở <b>nhiệt độ không đổi</b> thì R là hằng số. Giải thích vi mô: ρ = m/(ne²τ), trong đó τ là thời gian giữa hai lần va chạm.</div>
+  <div class="trap"><span class="lab">Bẫy</span>Đồ thị I–U (trục ngang là U) có độ dốc 1/R, nên đường dốc hơn thì R <b>nhỏ</b> hơn. Đồ thị U–I thì độ dốc bằng R. <b>Luôn đọc nhãn trục trước.</b> Đèn dây tóc cho đường cong, không tuân theo Ôm theo nghĩa R không phải hằng số.</div>
+  <details class="check"><summary>Thử 30 giây: "R = U/I, vậy tăng U thì R tăng." Đúng hay sai?</summary><p>Sai. Tăng U thì I tăng theo, tỉ số U/I giữ nguyên. R là đặc trưng của vật dẫn, không phụ thuộc U.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p6">CM6 ↗</a> · <a href="chuong4_dong_dien.html#d4">Bài D4 ↗</a></span><label><input type="checkbox" data-step="s6"> Đã hiểu</label></div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7">
+  <div class="step-head"><div class="num">7</div><div><h2>Ghép điện trở: nối tiếp và song song</h2><div class="src">Bài 23.3 (Bổ sung) · CM7</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span><b>Nối tiếp</b> là một đường ống duy nhất đi qua nhiều khúc hẹp liên tiếp, nên càng thêm khúc càng khó đi (R cộng dồn), và mọi khúc có cùng dòng nước. <b>Song song</b> là mở thêm nhiều làn đường cạnh nhau, nên càng thêm làn càng dễ đi (R nhỏ đi), và mọi làn có cùng độ cao.</div>
+  <figure>
+    <svg viewBox="0 0 560 130" role="img" aria-label="So sánh mạch nối tiếp và song song">
+      <g font-family="Be Vietnam Pro, sans-serif" font-size="13" fill="currentColor">
+        <text x="130" y="18" text-anchor="middle" font-weight="700">Nối tiếp: cùng I</text>
+        <line x1="20" y1="60" x2="60" y2="60" stroke="currentColor" stroke-width="2"/>
+        <rect x="60" y="48" width="60" height="24" fill="var(--kid-bg)" stroke="currentColor" stroke-width="2"/><text x="90" y="65" text-anchor="middle">R₁</text>
+        <line x1="120" y1="60" x2="150" y2="60" stroke="currentColor" stroke-width="2"/>
+        <rect x="150" y="48" width="60" height="24" fill="var(--kid-bg)" stroke="currentColor" stroke-width="2"/><text x="180" y="65" text-anchor="middle">R₂</text>
+        <line x1="210" y1="60" x2="250" y2="60" stroke="currentColor" stroke-width="2"/>
+        <text x="135" y="105" text-anchor="middle" fill="var(--blue)" font-weight="700">R = R₁ + R₂</text>
+        <text x="420" y="18" text-anchor="middle" font-weight="700">Song song: cùng U</text>
+        <line x1="310" y1="65" x2="340" y2="65" stroke="currentColor" stroke-width="2"/>
+        <line x1="340" y1="40" x2="340" y2="90" stroke="currentColor" stroke-width="2"/>
+        <line x1="340" y1="40" x2="390" y2="40" stroke="currentColor" stroke-width="2"/><rect x="390" y="28" width="60" height="24" fill="var(--kid-bg)" stroke="currentColor" stroke-width="2"/><text x="420" y="45" text-anchor="middle">R₁</text><line x1="450" y1="40" x2="500" y2="40" stroke="currentColor" stroke-width="2"/>
+        <line x1="340" y1="90" x2="390" y2="90" stroke="currentColor" stroke-width="2"/><rect x="390" y="78" width="60" height="24" fill="var(--kid-bg)" stroke="currentColor" stroke-width="2"/><text x="420" y="95" text-anchor="middle">R₂</text><line x1="450" y1="90" x2="500" y2="90" stroke="currentColor" stroke-width="2"/>
+        <line x1="500" y1="40" x2="500" y2="90" stroke="currentColor" stroke-width="2"/><line x1="500" y1="65" x2="530" y2="65" stroke="currentColor" stroke-width="2"/>
+        <text x="420" y="124" text-anchor="middle" fill="var(--blue)" font-weight="700">1/R = 1/R₁ + 1/R₂</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="tbl"><table>
+    <tr><th></th><th>Nối tiếp</th><th>Song song</th></tr>
+    <tr><td>Đại lượng chung</td><td>I</td><td>U</td></tr>
+    <tr><td>Đại lượng cộng lại</td><td>U = U₁ + U₂</td><td>I = I₁ + I₂</td></tr>
+    <tr><td>R tương đương</td><td>R₁ + R₂</td><td>R₁R₂/(R₁ + R₂) ("tích chia tổng")</td></tr>
+    <tr><td>Chia theo tỉ lệ</td><td>U chia thuận theo R</td><td>I chia nghịch theo R</td></tr>
+    <tr><td>n cái R giống nhau</td><td>nR</td><td>R/n</td></tr>
+  </table></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Chỉ cần hai định luật bảo toàn. (1) Điện tích không tích tụ, nên dòng vào một nút bằng dòng ra. (2) Hiệu điện thế cộng được dọc theo một đường đi. Điện trở mắc song song luôn <b>nhỏ hơn</b> điện trở nhỏ nhất trong các nhánh.</div>
+  <div class="trap"><span class="lab">Bẫy</span>Tính xong 1/R<sub>tđ</sub> rồi quên lấy nghịch đảo. Dùng "(R₁ + R₂)/2" cho mạch song song (chỉ đúng khi hai R bằng nhau, và đó là trung bình chứ không phải R<sub>tđ</sub>). Mạch hỗn hợp thì thu gọn <b>từ trong ra ngoài</b>.</div>
+  <details class="check"><summary>Thử 30 giây: có ba điện trở 6 Ω. Ghép thế nào để được 9 Ω?</summary><p>Mắc hai cái song song (được 3 Ω), rồi nối tiếp với cái thứ ba: 3 + 6 = 9 Ω.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p7">CM7 ↗</a> · <a href="chuong4_dong_dien.html#d5">Bài D5 ↗</a></span><label><input type="checkbox" data-step="s7"> Đã hiểu</label></div>
+</section>
+
+<!-- 8 -->
+<section class="step" id="s8">
+  <div class="step-head"><div class="num">8</div><div><h2>Nguồn điện và suất điện động ε</h2><div class="src">Bài 24.1–2 · CM8</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Nước trượt xuống thì tự chảy được. Nhưng muốn chơi mãi thì phải có <b>máy bơm</b> đưa nước từ dưới lên lại đỉnh. Máy bơm <b>không tạo ra nước mới</b>, nó chỉ cho nước thêm sức. ε là lượng sức máy bơm cho mỗi "xô" nước (mỗi coulomb).</div>
+  <div class="f">ε = A / q &nbsp;&nbsp;⇔&nbsp;&nbsp; A = q·ε<small>A là công của lực lạ (hoá học trong pin, từ trong máy phát). Pin 1,5 V cấp 1,5 J cho mỗi coulomb đi qua nó.</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Đi hết một vòng kín, công của lực điện bằng 0 (chương 3). Vì vậy lực điện một mình không thể giữ cho điện tích chạy vòng mãi. Bên trong nguồn, <b>lực lạ</b> đẩy điện tích dương từ cực − về cực +, ngược chiều lực điện.</div>
+  <div class="tbl"><table>
+    <tr><th></th><th>Suất điện động ε</th><th>Hiệu điện thế U</th></tr>
+    <tr><td>Công của</td><td>lực lạ, trên mỗi coulomb</td><td>lực điện, trên mỗi coulomb</td></tr>
+    <tr><td>Chuyển hoá</td><td>hoá năng, cơ năng → điện năng ("cho vào")</td><td>điện năng → nhiệt, quang, cơ ("lấy ra")</td></tr>
+    <tr><td>Có thay đổi theo mạch ngoài không?</td><td>Không, là hằng số của nguồn</td><td>Có, vì U = ε − Ir</td></tr>
+  </table></div>
+  <div class="trap"><span class="lab">Bẫy</span>"Nguồn tạo ra điện tích": sai, nguồn chỉ bơm điện tích có sẵn. "ε là hiệu điện thế giữa hai cực": chỉ đúng khi mạch hở. PDF ghi suất điện động là "E", rất dễ nhầm với cường độ điện trường.</div>
+  <details class="check"><summary>Thử 30 giây: lực lạ sinh công 24 J khi chuyển 2 C. ε bằng bao nhiêu?</summary><p>ε = 24 / 2 = 12 V.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p8">CM8 ↗</a> · <a href="chuong4_dong_dien.html#d6">Bài D6 ↗</a></span><label><input type="checkbox" data-step="s8"> Đã hiểu</label></div>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9">
+  <div class="step-head"><div class="num">9</div><div><h2>Điện trở trong r và định luật Ôm toàn mạch</h2><div class="src">Bài 24.3 · CM9</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Bên trong máy bơm cũng có <b>ma sát</b> (r). Nước càng chảy mạnh thì phần sức mất trong máy bơm càng nhiều, nên nước lên tới đỉnh <b>thấp hơn</b> mức máy bơm hứa (U nhỏ hơn ε). Khi khoá hết vòi (mạch hở), không có nước chảy nên không mất gì, và U = ε.</div>
+  <div class="f">I = ε / (R + r) &nbsp;&nbsp;·&nbsp;&nbsp; U = ε − I·r = I·R<small>Mạch hở: I = 0, U = ε. Đoản mạch: R = 0, I = ε/r (rất lớn, nguy hiểm). Đồ thị U–I của nguồn là đường thẳng dốc xuống: cắt trục U tại ε, độ dốc bằng −r.</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Bảo toàn năng lượng trong thời gian t: phần lực lạ cấp vào bằng phần toả nhiệt ở mạch ngoài cộng phần toả nhiệt trong nguồn, tức εIt = I²Rt + I²rt. Chia hai vế cho It được ε = I(R + r).</div>
+  <div class="trap"><span class="lab">Bẫy</span>Dùng I = ε/R (quên r). Nghĩ rằng "vôn kế mắc vào hai cực luôn chỉ ε" (chỉ đúng khi mạch hở). Viết U = ε + Ir cho nguồn đang phát (dấu + chỉ dùng khi nguồn đang được nạp).</div>
+  <details class="check"><summary>Thử 30 giây: ắc quy hở mạch chỉ 12,6 V. Nối đèn vào thì chỉ 12,0 V và dòng là 6 A. Tính r.</summary><p>r = (ε − U)/I = 0,6 / 6 = 0,1 Ω.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p9">CM9 ↗</a> · <a href="chuong4_dong_dien.html#d6">Bài D6 ↗</a></span><label><input type="checkbox" data-step="s9"> Đã hiểu</label></div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="s10">
+  <div class="step-head"><div class="num">10</div><div><h2>Điện năng W và công suất P</h2><div class="src">Bài 25.1 · CM10</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Mỗi xô nước trượt xuống từ độ cao U thì "trả" sức cho bánh xe. Tổng sức trả ra là W. <b>Công suất P</b> là tốc độ trả sức: bánh xe quay càng nhanh thì P càng lớn. Đèn, quạt và bàn là đều "ăn" điện, nhưng mỗi thứ nhả ra một dạng năng lượng khác: đèn cho ánh sáng, quạt cho gió, bàn là cho nhiệt.</div>
+  <div class="f">W = U·I·t &nbsp;&nbsp;·&nbsp;&nbsp; P = U·I<small>Chỉ dùng cho điện trở thuần: P = I²R = U²/R, nhiệt lượng Q = I²Rt (Joule–Lenz). 1 kWh = 3,6·10<sup>6</sup> J ("1 số điện").</small></div>
+  <div class="adult"><span class="lab">Người lớn nói</span>Điện năng là công của lực điện: A = qU, mà q = It. Công thức P = UI đúng cho <b>mọi</b> đoạn mạch. Riêng động cơ: UI = I²R + P<sub>cơ</sub>, nên I²R chỉ là phần biến thành nhiệt.</div>
+  <div class="trap"><span class="lab">Bẫy</span>Bóng 220 V – 100 W cắm vào 110 V <b>không</b> cho 50 W. Vì R coi như không đổi nên P = U²/R giảm còn 1/4, tức 25 W. Muốn so sánh độ sáng: mắc nối tiếp thì dùng I²R (vì I chung); mắc song song thì dùng U²/R (vì U chung). Nối tiếp hai bóng thì bóng có công suất định mức <b>nhỏ</b> lại sáng hơn.</div>
+  <details class="check"><summary>Thử 30 giây: động cơ dùng 12 V, chạy dòng 2 A, cuộn dây 1 Ω. Tính công suất tiêu thụ và công suất cơ.</summary><p>Tiêu thụ P = UI = 24 W. Nhiệt I²R = 4 W. Cơ: 24 − 4 = 20 W. Tính U²/R = 144 W là sai, vì động cơ không phải điện trở thuần.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p10">CM10 ↗</a> · <a href="chuong4_dong_dien.html#d7">Bài D7 ↗</a></span><label><input type="checkbox" data-step="s10"> Đã hiểu</label></div>
+</section>
+
+<!-- 11 -->
+<section class="step" id="s11">
+  <div class="step-head"><div class="num">11</div><div><h2>Công suất và hiệu suất của nguồn</h2><div class="src">Bài 25.2–3 · CM11</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Máy bơm cho vào ε cho mỗi xô nước, bánh xe lấy ra được U cho mỗi xô. Phần chênh lệch bị ma sát trong máy bơm "ăn" mất. <b>Hiệu suất</b> = phần lấy ra ÷ phần cho vào.</div>
+  <div class="f">P<sub>ng</sub> = ε·I &nbsp;&nbsp;·&nbsp;&nbsp; H = U/ε = R/(R + r)<small>Hao phí P<sub>ng</sub> − P = I²r là nhiệt toả ra trong nguồn. Dạng R/(R + r) chỉ dùng khi mạch ngoài toàn là điện trở thuần.</small></div>
+  <div class="trap"><span class="lab">Bẫy</span>Viết đảo thành H = r/(R + r). Nhầm P<sub>ng</sub> = UI (đúng phải là εI). Dùng R/(R + r) khi mạch ngoài có động cơ hoặc ắc quy đang nạp (khi đó chỉ dùng H = U/ε).</div>
+  <details class="check"><summary>Thử 30 giây: nguồn có hiệu suất 75% khi nối với R = 6 Ω. Tính r.</summary><p>R/(R + r) = 0,75, nên R + r = 8, suy ra r = 2 Ω.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p11">CM11 ↗</a> · <a href="chuong4_dong_dien.html#d8">Bài D8 ↗</a></span><label><input type="checkbox" data-step="s11"> Đã hiểu</label></div>
+</section>
+
+<!-- 12 -->
+<section class="step" id="s12">
+  <div class="step-head"><div class="num">12</div><div><h2>Công suất mạch ngoài cực đại: R = r</h2><div class="src">Bổ sung · CM12</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Ống quá hẹp (R lớn) thì nước chảy nhỏ giọt, bánh xe quay chậm. Ống quá rộng (R ≈ 0) thì nước ào qua nhưng không còn độ cao để đẩy bánh xe. Bánh xe quay <b>khoẻ nhất</b> khi ống "vừa khít" với máy bơm, tức là R = r.</div>
+  <div class="f">P = ε²R / (R + r)² &nbsp;&nbsp;≤&nbsp;&nbsp; P<sub>max</sub> = ε² / (4r) khi R = r<small>Lúc đó H = 50%. Hai giá trị R cho cùng một P thì thoả mãn R₁·R₂ = r² ("tích bằng bình phương"). Chứng minh bằng bất đẳng thức Cô-si hoặc định lý Vi-ét.</small></div>
+  <div class="trap"><span class="lab">Bẫy</span>"Công suất lớn nhất thì hiệu suất lớn nhất": sai, khi đó H chỉ bằng 50%. Nếu đề hỏi công suất trên <b>một</b> điện trở trong khi mạch còn điện trở khác, phải gộp các điện trở khác vào thành "r tương đương" trước.</div>
+  <details class="check"><summary>Thử 30 giây: nguồn ε = 9 V, r = 3 Ω. P<sub>max</sub> bằng bao nhiêu?</summary><p>P<sub>max</sub> = 81 / 12 = 6,75 W, đạt được khi R = 3 Ω.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p12">CM12 ↗</a> · <a href="chuong4_dong_dien.html#d8">Bài D8 ↗</a></span><label><input type="checkbox" data-step="s12"> Đã hiểu</label></div>
+</section>
+
+<!-- 13 -->
+<section class="step" id="s13">
+  <div class="step-head"><div class="num">13</div><div><h2>Mở rộng: nạp tụ qua điện trở</h2><div class="src">Bổ sung · CM13 · nối với Chương 3</div></div></div>
+  <div class="kid"><span class="lab">Bé 5 tuổi hiểu</span>Đổ nước vào một cái xô đặt <b>trên cao</b>. Lúc đầu xô trống nên đổ dễ, càng về sau xô càng đầy nên càng khó đổ. Tính trung bình, chỉ <b>một nửa</b> sức em bỏ ra là được cất vào xô, nửa còn lại thành nhiệt trên đường đi. Ống to hay ống nhỏ cũng mất đúng một nửa đó, chỉ khác nhau ở chỗ đổ nhanh hay chậm.</div>
+  <div class="f">A<sub>ng</sub> = Cε² &nbsp;&nbsp;·&nbsp;&nbsp; W<sub>C</sub> = ½Cε² &nbsp;&nbsp;·&nbsp;&nbsp; Q<sub>nhiệt</sub> = ½Cε²<small>Nhiệt toả ra không phụ thuộc R. Nếu nguồn có r thì nhiệt chia theo tỉ lệ R : r.</small></div>
+  <div class="trap"><span class="lab">Bẫy</span>Viết A<sub>ng</sub> = ½Qε (nhầm với năng lượng tụ). Nghĩ rằng "R nhỏ thì toả ít nhiệt" (sai: tổng nhiệt không đổi, chỉ thời gian nạp thay đổi).</div>
+  <details class="check"><summary>Thử 30 giây: nạp tụ 50 μF bằng nguồn 6 V, lần đầu qua R = 10 kΩ, lần sau qua R = 100 Ω. Nhiệt toả ra mỗi lần là bao nhiêu?</summary><p>Cả hai lần đều bằng ½·50·10<sup>−6</sup>·36 = 0,9 mJ.</p></details>
+  <div class="foot"><span><a href="chuong4_dong_dien.html#p13">CM13 ↗</a> · <a href="chuong4_dong_dien.html#d9">Bài D9 ↗</a></span><label><input type="checkbox" data-step="s13"> Đã hiểu</label></div>
+</section>
+
+<!-- recap -->
+<section class="step" id="recap">
+  <div class="step-head"><div class="num">✓</div><div><h2>Tổng kết 1 trang trước khi đi ngủ</h2><div class="src">Đọc lại bảng này, rồi làm mỗi dạng D1–D9 một bài</div></div></div>
+  <div class="tbl"><table>
+    <tr><th>Công viên nước</th><th>Điện</th><th>Công thức phải thuộc</th></tr>
+    <tr><td>Dòng nước</td><td>I</td><td>I = q/t = Snve</td></tr>
+    <tr><td>Ống hẹp, dài</td><td>R</td><td>R = ρℓ/S; kéo dài k lần thì R thành k²R</td></tr>
+    <tr><td>Độ cao ÷ độ hẹp</td><td>Ôm</td><td>I = U/R</td></tr>
+    <tr><td>Một ống / nhiều làn</td><td>Ghép</td><td>nối tiếp ΣR; song song 1/R = Σ1/R<sub>i</sub></td></tr>
+    <tr><td>Máy bơm</td><td>ε</td><td>ε = A/q</td></tr>
+    <tr><td>Ma sát trong máy bơm</td><td>r</td><td>I = ε/(R + r); U = ε − Ir</td></tr>
+    <tr><td>Tốc độ dùng sức nước</td><td>P</td><td>P = UI (= I²R = U²/R với điện trở thuần)</td></tr>
+    <tr><td>Lấy ra ÷ cho vào</td><td>H</td><td>H = U/ε = R/(R + r)</td></tr>
+    <tr><td>Ống vừa khít máy bơm</td><td>P<sub>max</sub></td><td>R = r, P<sub>max</sub> = ε²/4r, H = 50%</td></tr>
+  </table></div>
+  <div class="kid"><span class="lab">Tự nói lại</span>Gấp trang này lại, rồi kể bằng lời của em: "Bật công tắc thì chuyện gì xảy ra, từ cái pin tới bóng đèn sáng." Nếu kể trôi chảy mà dùng đủ các chữ I, R, ε, r, P, H thì em đã hiểu chương này.</div>
+  <div class="foot"><a href="chuong4_dong_dien.html#cheat">Bảng công thức đầy đủ ↗</a><a href="chuong4_dong_dien.html#bt">63 bài luyện ↗</a></div>
+</section>
+
+<footer>Study guide rút gọn từ <a href="chuong4_dong_dien.html">chuong4_dong_dien.html</a> (dựa trên <code>tai_lieu_pdf/chuong3_4.pdf</code>, tr.13–18). Bước 7, 9, 12, 13 có phần Bổ sung ngoài PDF. Tiến độ "Đã hiểu" chỉ lưu trên trình duyệt này. Xem thêm <a href="chuong3_dien_truong.html">Chương 3: Điện trường</a>.</footer>
+</div>
+
+<script>
+(function(){
+  var KEY="c4-guide-done", done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){done={};}
+  var boxes=document.querySelectorAll('input[data-step]');
+  function paint(){
+    var n=0;
+    boxes.forEach(function(b){
+      var id=b.getAttribute("data-step"), on=!!done[id];
+      b.checked=on; if(on)n++;
+      var a=document.querySelector('nav.steps a[href="#'+id+'"]');
+      if(a)a.classList.toggle("done",on);
+    });
+    document.getElementById("pcount").textContent=n;
+    document.getElementById("pbar").style.width=(n/boxes.length*100)+"%";
+  }
+  boxes.forEach(function(b){
+    b.addEventListener("change",function(){
+      done[b.getAttribute("data-step")]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+      paint();
+    });
+  });
+  paint();
+  var root=document.documentElement, btn=document.getElementById("theme");
+  try{var t=localStorage.getItem("c4-theme"); if(t)root.setAttribute("data-theme",t);}catch(e){}
+  btn.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    var nx=cur==="dark"?"light":"dark"; root.setAttribute("data-theme",nx);
+    try{localStorage.setItem("c4-theme",nx);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
