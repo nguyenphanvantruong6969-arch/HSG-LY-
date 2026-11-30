@@ -8,30 +8,36 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@500;600;700&display=swap">
 <style>
 :root{
-  --bg:#FBF6E9; --paper:#fffdf6; --ink:#111111; --mute:#5c5446; --line:#d9cfb8;
-  --blue:#1f4e79; --blue-bg:#e6edf3;
-  --kid:#7a4b00; --kid-bg:#fff1d1;
-  --green:#2f6b3a; --green-bg:#e5f0e3;
-  --red:#9b2c2c; --red-bg:#f7e3df;
-  --chip:#f3eee0;
+  --bg:#F4EFE4; --paper:#FFFCF6; --ink:#1D1B18; --mute:#6B6355; --line:#E3D9C4;
+  --blue:#24486C; --blue-bg:#EAEFF4;
+  --kid:#8E5B07; --kid-bg:#FBF0D5;
+  --green:#3B6A43; --green-bg:#E7EFE3;
+  --red:#A13A2A; --red-bg:#F9E5DD;
+  --chip:#EFE8D8;
+  --accent:#0C6F6E; --accent-bg:#E1F0EE; --on-accent:#FFFCF6;
+  --shadow:0 1px 0 rgba(60,45,20,.04),0 10px 28px -18px rgba(60,45,20,.28);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#1a1814; --paper:#23201b; --ink:#f1ece0; --mute:#b5ab98; --line:#3d382f;
-    --blue:#8db8e0; --blue-bg:#1e2a36;
-    --kid:#f3c66b; --kid-bg:#33291a;
-    --green:#8fcf98; --green-bg:#1d2b1f;
-    --red:#f0a097; --red-bg:#341f1d;
-    --chip:#2c2822;
+    --bg:#16150F; --paper:#201E18; --ink:#EEE8DA; --mute:#A9A08E; --line:#37332A;
+    --blue:#9DBCDD; --blue-bg:#1C2631;
+    --kid:#E9B85A; --kid-bg:#2D2516;
+    --green:#97C89D; --green-bg:#1B291E;
+    --red:#EE9C8C; --red-bg:#331F1A;
+    --chip:#2A2720;
+    --accent:#62C6BF; --accent-bg:#14302E; --on-accent:#16150F;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -18px rgba(0,0,0,.7);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#1a1814; --paper:#23201b; --ink:#f1ece0; --mute:#b5ab98; --line:#3d382f;
-  --blue:#8db8e0; --blue-bg:#1e2a36;
-  --kid:#f3c66b; --kid-bg:#33291a;
-  --green:#8fcf98; --green-bg:#1d2b1f;
-  --red:#f0a097; --red-bg:#341f1d;
-  --chip:#2c2822;
+  --bg:#16150F; --paper:#201E18; --ink:#EEE8DA; --mute:#A9A08E; --line:#37332A;
+  --blue:#9DBCDD; --blue-bg:#1C2631;
+  --kid:#E9B85A; --kid-bg:#2D2516;
+  --green:#97C89D; --green-bg:#1B291E;
+  --red:#EE9C8C; --red-bg:#331F1A;
+  --chip:#2A2720;
+  --accent:#62C6BF; --accent-bg:#14302E; --on-accent:#16150F;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -18px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -97,6 +103,33 @@ footer{margin-top:40px;padding-top:12px;border-top:2px solid var(--ink);font-siz
 /* insight line */
 .ins{border-left:4px solid var(--green);background:var(--green-bg);border-radius:0 8px 8px 0;padding:8px 14px;margin:14px 0 0;font-style:italic}
 .ins .lab{color:var(--green);font-style:normal}
+
+/* ---- refined palette layer ---- */
+::selection{background:var(--accent-bg)}
+.kicker{color:var(--accent);font-weight:700;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--accent)}
+h1{letter-spacing:-.01em}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+nav.steps{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+nav.steps a{transition:border-color .15s,color .15s,background .15s}
+nav.steps a:hover{border-color:var(--accent);color:var(--accent)}
+nav.steps a.done{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+#theme:hover{border-color:var(--accent)}
+section.step{box-shadow:var(--shadow);border-color:var(--line)}
+.num{background:var(--accent);color:var(--on-accent)}
+.cast div{background:var(--bg)}
+.cast .sym{color:var(--accent)}
+.f{border:1px solid color-mix(in srgb,var(--blue) 18%,transparent);color:var(--ink)}
+.chain span{background:var(--bg)}
+.chain i{color:var(--accent)}
+.bar div{background:var(--accent)}
+.foot input{accent-color:var(--accent)}
+.ins .lab,.u .lab{font:700 12px "Be Vietnam Pro",sans-serif;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.ins{border-left-color:var(--accent);background:var(--accent-bg)}
+.ins .lab{color:var(--accent)}
+.ur b{color:var(--accent)}
+footer{border-top-color:var(--accent)}
 </style>
 </head>
 <body>
